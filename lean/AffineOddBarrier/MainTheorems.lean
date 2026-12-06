@@ -4,15 +4,13 @@
   Zero Mathlib, zero sorry, zero Classical.choice.
   1. Exact algebraic self-convolution defect identity f(a, b) = (1/2)(1 - a)^2 + (3a - 1)b + b^2.
   2. Pure-Int global convex-envelope proof of f(a, b) >= 1/4 - (2929/10000)*a on the ENTIRE
-     triangle {a >= 0, b >= 0, a + b <= S} (yielding asymptotic UB <= 0.472067 < 1/2), and
-     finite-d global proof G_3(a, b) >= 1/20 - (846/10000)*a (yielding uniform UB <= 0.49159 < 1/2
-     for every d >= 3).
+     triangle {a >= 0, b >= 0, a + b <= S} (yielding asymptotic UB 17500/37071 < 0.472068 < 1/2).
   3. Exact squared-radical certificates for the closed-form algebraic constants B(1/15) (d=3),
      B(1/31) (d=4), B(1/63) (d=5), B(1/127) (d=6), and B(0) = 7*(6 - sqrt(2))/68 (d -> infty).
   4. Exact finite-n error coefficient bound (1 + eps)/(4*(1 - m(eps))) < 1/3 for all d >= 3.
   5. Exact integer-scaled verification of P(k) >= c(k) for all k in Theorems 3 and 4
-     (lambda*(3,3), lambda*(3,2), lambda*(4,3) on [0,1/2] and [1/2,1], and Poisson s=3 for k=0..29),
-     plus the Chebyshev tail bound 85/294 < 46621/100000.
+     (lambda*(3,3), lambda*(3,2), lambda*(4,3) on [0,1/2] and [1/2,1], and Poisson s=3 for k=0..35),
+     plus forward-difference positivity at k=29 and the Chebyshev tail bound 85/294 < 46621/100000.
 -/
 import AffineOddBarrier.Basic
 
@@ -141,10 +139,9 @@ theorem thm1_asymptotic_rational_ub :
   decide
 
 /-- **Theorem 2a (Finite-`n` Error Coefficient Strictly `< 1/3` for All `d ≥ 3`):**
-    Since `ε_d ≤ 1/15` and `m(ε_d) ≤ m(1/15) = (1/4) - 3/60 - sqrt(2*(12/15)*(8/15))/8 < 1/10`:
-    `(1 + 1/15) / (4 * (1 - 1/10)) = 16 / (15 * 36/10) = 160 / 540 = 8/27 < 1/3`!
-    And exact check that `m(1/15) = 1/5 - sqrt(3)/15 < 1/10` (`(3/20)^2 < 3/225`? Wait:
-    `1/5 - 1/10 = 1/10`, `(1/10)^2 = 1/100 < 3/225 = 1/75`!). -/
+    Since `ε_d ≤ 1/15` and `m(ε_d) ≤ m(1/15) = 1/5 - sqrt(3)/15 < 1/10`
+    (equivalently `1/10 < sqrt(3)/15`, i.e., `15^2 = 225 < 300 = 3 * 10^2`),
+    `(1 + 1/15) / (4 * (1 - 1/10)) = 8/27 < 1/3`. -/
 theorem thm2_finite_n_coeff_lt_one_third :
     -- m(1/15) = 1/5 - sqrt(3)/15 < 1/10  iff  1/10 < sqrt(3)/15  iff  15^2 < 3 * 10^2
     15 ^ 2 < 3 * (10 ^ 2) ∧
@@ -214,8 +211,7 @@ theorem thm3_poly43_dominates_all_k :
       decide ((c43_num k : Int) * 31000000 ≤ poly43R_scaled k)) = true := by
   decide
 
-/-- Limiting hyperplane bound `c_{∞,3}(k)` represented as `num / den` (`k = 0..29`),
-    scaled by `16 * (k - 6)^2` for `k ≥ 8` or exact `16` for `k ≤ 7`:
+/-- Limiting hyperplane bound `c_{∞,3}(k)` (`k = 0..35`),
     `P_∞(k) = (144670*k - 27270*C(k,2) + 2052*C(k,3) + 7354*(k%2)) / 1000000`. -/
 def polyP3_num (k : Nat) : Int :=
   144670 * (k : Int) - 27270 * (c2 k : Int) + 2052 * (c3 k : Int)
@@ -246,7 +242,7 @@ theorem thm4_poisson_s3_dominance_and_chebyshev :
     (-27270 + 2052 * 29 > 0) ∧
     -- Chebyshev bound on λ >= 18: 1/6 + (1/3)*(18/49) = 85/294 < 46621/100000 < B(0)
     85 * 100000 < 46621 * 294 ∧
-    46621 < 472066 / 10 := by
+    46621 * 10 < 472066 := by
   decide
 
 /-- **Theorem 4b (Small-`k` Affine Dimension Exact Ratios for `s = 3`):**

@@ -110,11 +110,11 @@ The following explicit upper bounds hold:
 \begin{enumerate}
 \item $\lambda^*(3, 3) = \lambda^*(3, 5) \le \dfrac{48349}{100000} = 0.48349$ (improving Theorem~\ref{thm:universal}'s $0.491551$ by $> 0.0080$).
 \item $\lambda^*(4, 3) = \lambda^*(4, 13) \le \dfrac{23071}{50000} = 0.46142$ (improving Theorem~\ref{thm:universal}'s $0.481063$ by $> 0.0196$).
-\item For even weight $s \in \{2, 6\}$ at $d = 3$ ($2$-adic valuation $k = 1$), $\lambda^*(3, 2) = \lambda^*(3, 6) \le \dfrac{69497}{100000} = 0.69497$, closing to within $0.03872$ of the lower bound $c(3, 1) = 21/32 = 0.65625$.
+\item For even weight $s \in \{2, 6\}$ at $d = 3$ ($2$-adic valuation $k = 1$), $\lambda^*(3, 2) = \lambda^*(3, 6) \le \dfrac{69497}{100000} = 0.69497$, closing to within $0.03872$ of the lower bound $c(3, 1) := (1 - 2^{-2})(1 - 2^{-3}) = 21/32 = 0.65625$~\cite{Xu2026}.
 \end{enumerate}
 \end{theorem}
 
-Finally, classifying all affine isomorphism classes of $k$-point subsets of $\F_2^m$ for $k \in \{3, 4, 5, 6, 7\}$ gives exact limiting hyperplane densities $c_{\infty, 3}(k)$, breaking $B(0) = 0.472067$ asymptotically for $s = 3$.
+Finally, classifying all affine isomorphism classes of $k$-point subsets of $\F_2^m$ for $k \in \{3, 4, 5, 6, 7\}$ gives exact limiting hyperplane densities $c_{\infty, 3}(k)$, breaking $B(0) = 0.472066\ldots < 0.472067$ asymptotically for $s = 3$.
 
 \begin{theorem}[Exact Small-$k$ Limiting Densities and Poisson-Scale Bound for $s = 3$]\label{thm:poisson}
 Let $c_{\infty, 3}(k)$ denote the limiting ($d \to \infty$) maximum fraction of affine $d$-subflats of $\F_2^{d+1}$ intersecting a $k$-element subset $B \subseteq \F_2^{d+1}$ in exactly $3$ points. Then
@@ -132,7 +132,7 @@ Figure~\ref{fig:barrier} illustrates the narrowed odd-weight window across $d = 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig_odd_half_barrier.pdf}
-\caption{\textbf{(a)}~Closing the universal odd-weight affine-subspace window across $d = 3, \dots, 12$: Xu's $1/2$ barrier~\cite{Xu2026}, Theorem~\ref{thm:universal}'s closed-form upper bound $B(\varepsilon_d) \to \frac{7(6-\sqrt{2})}{68} \approx 0.4721$, Theorems~\ref{thm:sturm}--\ref{thm:poisson}'s sharper $s = 3$ bounds ($0.48349$ at $d = 3$, $0.46142$ at $d = 4$, $0.46621$ asymptotic), and the Cycle~38 universal lower bound ($> 0.326186$)~\cite{ErikssonC38}. \textbf{(b)}~Exact $\F_2^4$ hyperplane-count profile $c_{3,3}(k)$ showing the sharp Lemma~\ref{lem:parity-sum} drop from $16/30$ at $k = 6$ down to $\le 8/30$ for all other even $k$, dominated by the Sturm-certified degree-$4$ polynomial $P_{3,3}(k)$.}
+\caption{\textbf{(a)}~Closing the universal odd-weight affine-subspace window across $d = 3, \dots, 12$: Xu's $1/2$ barrier~\cite{Xu2026}, Theorem~\ref{thm:universal}'s closed-form upper bound $B(\varepsilon_d) \to \frac{7(6-\sqrt{2})}{68} \approx 0.4721$, Theorems~\ref{thm:sturm}--\ref{thm:poisson}'s sharper $s = 3$ bounds ($0.48349$ at $d = 3$, $0.46142$ at $d = 4$, $0.46621$ asymptotic), and the fiber-thinned universal lower bound ($> 0.326186$)~\cite{ErikssonC38}. \textbf{(b)}~Exact $\F_2^4$ hyperplane-count profile $c_{3,3}(k)$ for $k = 0, \dots, 12$ ($c_{3,3}(k) = 0$ for $k \in \{12, \dots, 16\}$) showing the sharp Lemma~\ref{lem:parity-sum} drop from $16/30$ at $k = 6$ down to $\le 8/30$ for all other even $k$, dominated by the Sturm-certified degree-$4$ polynomial $P_{3,3}(k)$.}
 \label{fig:barrier}
 \end{figure}
 
@@ -225,7 +225,7 @@ Note that $b^*(a) \ge 0$ if and only if $a \le a_{\mathrm{cut}} := \frac{1 - 3\v
 \begin{enumerate}
 \item \emph{$a \in [a_{\mathrm{cut}}, 1]$:} Here $b^*(a) \le 0$, so by strict convexity in $b$, $\min_{b \in [0, 1 - a]} D_\varepsilon(a, b) = D_\varepsilon(a, 0)$. Direct algebra gives
 \[
-D_\varepsilon(a, 0) \;=\; \frac{1 - 7\varepsilon}{8}\, a^2 - \frac{1}{4}\sqrt{2(1 - 3\varepsilon)(1 - 7\varepsilon)}\, a + \frac{1 - 3\varepsilon}{16} \;=\; \frac{1 - 7\varepsilon}{8}\!\left(a - a^*\right)^2 \;\ge\; 0,
+D_\varepsilon(a, 0) \;=\; \frac{1 - 7\varepsilon}{8}\, a^2 - \frac{1}{8}\sqrt{2(1 - 3\varepsilon)(1 - 7\varepsilon)}\, a + \frac{1 - 3\varepsilon}{16} \;=\; \frac{1 - 7\varepsilon}{8}\!\left(a - a^*\right)^2 \;\ge\; 0,
 \]
 where $a^* := \sqrt{\frac{1 - 3\varepsilon}{2(1 - 7\varepsilon)}} \in [\frac{1}{\sqrt{2}}, \frac{\sqrt{3}}{2}] \subset (0, 1)$ (since $1 - 7\varepsilon \ge 8/15 > 0$).
 \item \emph{$a \in [0, a_{\mathrm{cut}}]$:} Here $\min_{b \in [0, 1 - a]} D_\varepsilon(a, b) = D_\varepsilon(a, b^*(a))$, which is a quadratic polynomial in $a$ with leading coefficient
@@ -274,7 +274,7 @@ To verify strict monotonicity of $B(\varepsilon)$ on $[0, 1/15]$, observe that t
 
 \begin{table}[t]
 \centering
-\caption{Exact closed-form universal upper bounds $B(\varepsilon_d)$ from Theorem~\ref{thm:universal} valid for \emph{every} odd $1 \le s \le 2^d - 1$, alongside the Cycle~38 universal lower bound~\cite{ErikssonC38}. All upper-bound decimals are rounded strictly upward and all lower-bound decimals are truncated strictly downward.}
+\caption{Exact closed-form universal upper bounds $B(\varepsilon_d)$ from Theorem~\ref{thm:universal} valid for \emph{every} odd $1 \le s \le 2^d - 1$, alongside the fiber-thinned universal lower bound of~\cite{ErikssonC38}. All upper-bound decimals are rounded strictly upward and all lower-bound decimals are truncated strictly downward.}
 \label{tab:univ}
 \footnotesize
 \setlength{\tabcolsep}{5pt}
@@ -302,8 +302,8 @@ For any subset $A \subseteq \F_2^n$ of density $\alpha := |A| / 2^n \in [0, 1]$ 
 \begin{lemma}[Exact Four-Moment Identities and $U^2$-Norm Upper Envelope]\label{lem:4mom}
 As $n \to \infty$ (with $d \ge 2$ fixed and $M = 2^{d+1}$), for any $A \subseteq \F_2^n$ of density $\alpha \in [0, 1]$,
 \begin{align}
-\E\!\left[\binom{Y}{j}\right] &\;=\; \binom{M}{j}\, \alpha^j + O(2^{d - n}) \qquad (j = 1, 2, 3), \label{eq:mom123}\\
-\E\!\left[\binom{Y}{4}\right] &\;=\; \frac{M(M-1)(M-2)}{24}\Bigl(\|f\|_{U^2}^4 + (M - 4)\,\alpha^4\Bigr) + O(2^{d - n}), \label{eq:mom4}
+\E\!\left[\binom{Y}{j}\right] &\;=\; \binom{M}{j}\, \alpha^j + O_d(2^{-n}) \qquad (j = 1, 2, 3), \label{eq:mom123}\\
+\E\!\left[\binom{Y}{4}\right] &\;=\; \frac{M(M-1)(M-2)}{24}\Bigl(\|f\|_{U^2}^4 + (M - 4)\,\alpha^4\Bigr) + O_d(2^{-n}), \label{eq:mom4}
 \end{align}
 and $\|f\|_{U^2}^4$ satisfies the sharp universal envelope
 \begin{equation}\label{eq:u2-env}
@@ -317,11 +317,16 @@ For~\eqref{eq:u2-env}, the lower bound $\|f\|_{U^2}^4 = \sum_{\gamma} \widehat{f
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sturm}]
-For any polynomial-plus-parity upper function $P(k) = y_0 + y_1 k + y_2 \binom{k}{2} + y_3 \binom{k}{3} + y_4 \binom{k}{4} + y_{\mathrm{odd}} \mathbf{1}_{k\text{ odd}}$ with $y_4 \ge 0$, $y_{\mathrm{odd}} \ge 0$, and $P(k) \ge c_{d, s}(k)$ for every $k \in \{0, \dots, M\}$, Lemma~\ref{lem:4mom} together with Xu's parity bound $\Prob(Y\text{ odd}) \le 1/2 + o(1)$ yields (as $n \to \infty$)
+For any polynomial-plus-parity upper function $P(k) = y_0 + y_1 k + y_2 \binom{k}{2} + y_3 \binom{k}{3} + y_4 \binom{k}{4} + y_{\mathrm{odd}} \mathbf{1}_{k\text{ odd}}$ with $y_4 \ge 0$, $y_{\mathrm{odd}} \ge 0$, and $P(k) \ge c_{d, s}(k)$ for every $k \in \{0, \dots, M\}$, Lemma~\ref{lem:4mom} together with Xu's parity bound $\Prob(Y\text{ odd}) \le 1/2 + o_n(1)$ yields for any $A \subseteq \F_2^n$ of density $\alpha \in [0, 1]$,
 \begin{align*}
-\lambda^*(d, s, A) \;\le\; \E[P(Y)] \;\le\; Q_P(\alpha) \;:=\; & y_0 + \frac{y_{\mathrm{odd}}}{2} + y_1 M \alpha + y_2 \binom{M}{2}\alpha^2 + y_3 \binom{M}{3}\alpha^3 \\
+\lambda^*(n, d, s, A) \;\le\; \E[P(Y)] \;\le\; Q_P(\alpha) + o_n(1),
+\end{align*}
+where
+\begin{align*}
+Q_P(\alpha) \;:=\; & y_0 + \frac{y_{\mathrm{odd}}}{2} + y_1 M \alpha + y_2 \binom{M}{2}\alpha^2 + y_3 \binom{M}{3}\alpha^3 \\
 & + y_4 \frac{M(M-1)(M-2)}{24}\bigl(u_{\max}(\alpha) + (M - 4)\alpha^4\bigr).
 \end{align*}
+Taking the maximum over $A \subseteq \F_2^n$ and letting $n \to \infty$ gives $\lambda^*(d, s) \le \sup_{\alpha \in [0, 1]} Q_P(\alpha)$.
 Because $u_{\max}(\alpha)$ equals $\alpha^3$ on $[0, 1/2]$ and $\alpha - 3\alpha^2 + 3\alpha^3$ on $[1/2, 1]$, $Q_P$ is an explicit rational polynomial $Q_L(\alpha)$ on $[0, 1/2]$ and $Q_R(\alpha)$ on $[1/2, 1]$. Showing $T - Q_L(\alpha) > 0$ on $[0, 1/2]$ and $T - Q_R(\alpha) > 0$ on $[1/2, 1]$ via exact Sturm sequence sign variations (and independently via exact Bernstein-basis subdivision) proves $\lambda^*(d, s) \le T$ unconditionally for all $\alpha \in [0, 1]$:
 
 \begin{enumerate}
@@ -362,7 +367,7 @@ Thus the limiting constant $c_{\infty, s}(k) := \lim_{d \to \infty} c_{d, s}(k)$
 \[
 c_{\infty, s}(k) \;=\; \max_{m \le k - 1}\; \max_{\substack{B \subseteq \F_2^m \\ |B| = k,\; \operatorname{aff}(B) = \F_2^m}} \frac{M_s(B; \F_2^m)}{2^{m + 1}},
 \]
-while for $k = s$ we have $c_{\infty, s}(s) = \max_{m \le s-1} 2^{-(m+1)} = 2^{-(\lceil \log_2 s \rceil + 1)}$.
+while for $k = s$ we have $c_{\infty, s}(s) = \max_{\lceil \log_2 s \rceil \le m \le s-1} 2^{-(m+1)} = 2^{-(\lceil \log_2 s \rceil + 1)}$.
 
 \begin{proposition}[Exact Small-$k$ Limiting Densities for $s = 3$]\label{prop:small-k}
 For $s = 3$ and $k \in \{3, 4, 5, 6, 7\}$,
@@ -390,22 +395,22 @@ Fix $d \ge 4$, set $M = 2^{d+1}$, let $A \subseteq \F_2^n$ have density $\alpha 
 \[
 P_\infty(k) \;:=\; \frac{14467}{100000}\, k - \frac{2727}{100000}\binom{k}{2} + \frac{513}{250000}\binom{k}{3} + \frac{3677}{500000}\,\mathbf{1}_{k\text{ odd}}.
 \]
-Direct integer checks (\texttt{thm4\_poisson\_s3\_dominance\_and\_chebyshev}) confirm $P_\infty(k) \ge \bar{c}_{\infty, 3}(k)$ for all $0 \le k \le 35$. Moreover, writing $P_{\mathrm{even}}(k)$ for the cubic part (dropping the non-negative parity term), at $k = 29$ we have $P_{\mathrm{even}}(29) > 1/2$, $\Delta P_{\mathrm{even}}(29) > 0$, $\Delta^2 P_{\mathrm{even}}(29) > 0$, and constant $\Delta^3 P_{\mathrm{even}} = \frac{513}{250000} > 0$, so $P_\infty(k) \ge P_{\mathrm{even}}(k) > 1/2 \ge \bar{c}_{\infty, 3}(k)$ for \emph{every} integer $k \ge 29$. By Proposition~\ref{prop:small-k}, Lemma~\ref{lem:4mom}, and Xu's parity bound $\Prob(Y\text{ odd}) \le 1/2 + o_n(1)$, as $n \to \infty$ we have
+Direct integer checks (\texttt{thm4\_poisson\_s3\_dominance\_and\_chebyshev}) confirm $P_\infty(k) \ge \bar{c}_{\infty, 3}(k)$ for all $0 \le k \le 35$. Moreover, writing $P_{\mathrm{even}}(k)$ for the cubic part (dropping the non-negative parity term), at $k = 29$ we have $P_{\mathrm{even}}(29) > 1/2$, $\Delta P_{\mathrm{even}}(29) > 0$, $\Delta^2 P_{\mathrm{even}}(29) > 0$, and constant $\Delta^3 P_{\mathrm{even}} = \frac{513}{250000} > 0$, so $P_\infty(k) \ge P_{\mathrm{even}}(k) > 1/2 \ge \bar{c}_{\infty, 3}(k)$ for \emph{every} integer $k \ge 29$. By Proposition~\ref{prop:small-k}, Lemma~\ref{lem:4mom}, and Xu's parity bound $\Prob(Y\text{ odd}) \le 1/2 + o_n(1)$, we have
 \begin{align*}
-\lambda^*(d, 3, A) \;\le\; (1 + \varepsilon_d)\bigg[&\frac{3677}{10^6} + \frac{14467}{10^5}\lambda - \frac{2727}{10^5}\left(1 - \frac{1}{M}\right)\frac{\lambda^2}{2} \\
-&+ \frac{513}{250000}\left(1 - \frac{1}{M}\right)\left(1 - \frac{2}{M}\right)\frac{\lambda^3}{6}\bigg].
+\lambda^*(n, d, 3, A) \;\le\; (1 + \varepsilon_d)\bigg[&\frac{3677}{10^6} + \frac{14467}{10^5}\lambda - \frac{2727}{10^5}\left(1 - \frac{1}{M}\right)\frac{\lambda^2}{2} \\
+&+ \frac{513}{250000}\left(1 - \frac{1}{M}\right)\left(1 - \frac{2}{M}\right)\frac{\lambda^3}{6}\bigg] + o_n(1).
 \end{align*}
-Because $\lambda \in [0, 18]$ is bounded, this converges uniformly over $\lambda \in [0, 18]$ to $Q_P(\lambda) := \frac{3677}{10^6} + \frac{14467}{10^5}\lambda - \frac{2727}{200000}\lambda^2 + \frac{513}{1500000}\lambda^3$ with error $O(2^{-d})$. Exact pure-\texttt{Fraction} Sturm isolation (and independent Bernstein subdivision) certifies $Q_P(\lambda) < 46621/100000$ for all $\lambda \in [0, 18]$ (maximum $0.46620573\ldots$).
-\item \emph{Regime~2 ($\lambda > 18$):} As $n \to \infty$, $\mathrm{Var}(Y) = M \alpha(1 - \alpha) = \lambda(1 - \alpha) \le \lambda$. By Chebyshev's inequality and monotonicity of $t \mapsto t/(t - 11)^2$ for $t > 11$,
+Because $\lambda \in [0, 18]$ is bounded, the bracketed expression converges uniformly over $\lambda \in [0, 18]$ to $Q_P(\lambda) := \frac{3677}{10^6} + \frac{14467}{10^5}\lambda - \frac{2727}{200000}\lambda^2 + \frac{513}{1500000}\lambda^3$ with error $O(2^{-d})$. Exact pure-\texttt{Fraction} Sturm isolation (and independent Bernstein subdivision) certifies $Q_P(\lambda) < 46621/100000$ for all $\lambda \in [0, 18]$ (maximum $0.46620573\ldots$).
+\item \emph{Regime~2 ($\lambda > 18$):} By Lemma~\ref{lem:4mom}, $\mathrm{Var}(Y) = M \alpha(1 - \alpha) + O_d(2^{-n}) = \lambda(1 - \alpha) + O_d(2^{-n}) \le \lambda + O_d(2^{-n})$. By Chebyshev's inequality and monotonicity of $t \mapsto t/(t - 11)^2$ for $t > 11$,
 \[
-\Prob(Y \le 11) \;\le\; \Prob\bigl(|Y - \lambda| \ge \lambda - 11\bigr) \;\le\; \frac{\lambda}{(\lambda - 11)^2} \;\le\; \frac{18}{49}.
+\Prob(Y \le 11) \;\le\; \Prob\bigl(|Y - \lambda| \ge \lambda - 11\bigr) \;\le\; \frac{\lambda + O_d(2^{-n})}{(\lambda - 11)^2} \;\le\; \frac{18}{49} + o_n(1).
 \]
 For every $k \ge 12$, $\bar{c}_{\infty, 3}(k) \le \frac{k}{2(k - 6)^2} \le \frac{12}{2 \cdot 36} = \frac{1}{6}$, while $\bar{c}_{\infty, 3}(k) \le \frac{1}{2}$ for all $k \le 11$. Hence by Proposition~\ref{prop:small-k},
 \[
-\lambda^*(d, 3, A) \;\le\; (1 + \varepsilon_d)\!\left[\frac{1}{6} + \left(\frac{1}{2} - \frac{1}{6}\right)\Prob(Y \le 11)\right] \;\le\; (1 + \varepsilon_d)\,\frac{85}{294} \;<\; (1 + \varepsilon_d)\, 0.28912.
+\lambda^*(n, d, 3, A) \;\le\; (1 + \varepsilon_d)\!\left[\frac{1}{6} + \left(\frac{1}{2} - \frac{1}{6}\right)\Prob(Y \le 11)\right] \;\le\; (1 + \varepsilon_d)\,\frac{85}{294} + o_n(1).
 \]
 \end{enumerate}
-Combining both regimes and sending $d \to \infty$ proves $\limsup_{d \to \infty} \lambda^*(d, 3) \le 46621/100000 = 0.46621$.
+Taking the maximum over $A \subseteq \F_2^n$, letting $n \to \infty$ (where both regimes are bounded by $\max(46621/100000 + O(2^{-d}),\, (1+\varepsilon_d)\cdot 85/294) = 46621/100000 + O(2^{-d})$ for all sufficiently large $d$), and then sending $d \to \infty$ proves $\limsup_{d \to \infty} \lambda^*(d, 3) \le 46621/100000 = 0.46621$.
 \end{proof}
 
 \section{Formal Verification and Reproducibility}
@@ -422,11 +427,11 @@ All algebraic identities, global simplex and polynomial certificates, and finite
 
 \section{Discussion and Open Problems}
 
-Together with Cycle~38~\cite{ErikssonC38}, Theorem~\ref{thm:universal} narrows the universal odd-weight affine-subspace window from $[0.2887, 0.5000]$ to $[0.326186, 0.472067]$ asymptotically (and $[0.326186, 0.491551]$ uniformly for all $d \ge 2$), while Theorem~\ref{thm:sturm} and Theorem~\ref{thm:poisson} push specific weights even lower ($\lambda^*(4, 3) \le 0.46142$, $\limsup_{d \to \infty} \lambda^*(d, 3) \le 0.46621$). Three open problems stand out:
+Together with~\cite{ErikssonC38}, Theorem~\ref{thm:universal} narrows the universal odd-weight affine-subspace window from $[0.2887, 0.5000]$ to $[0.326186, 0.472067]$ asymptotically (and $[0.326186, 0.491551]$ uniformly for all $d \ge 2$), while Theorem~\ref{thm:sturm} and Theorem~\ref{thm:poisson} push specific weights even lower ($\lambda^*(4, 3) \le 0.46142$, $\limsup_{d \to \infty} \lambda^*(d, 3) \le 0.46621$). Three open problems stand out:
 \begin{enumerate}
 \item \textbf{Is $\sup_{d \ge 2,\, s\text{ odd}} \lambda^*(d, s) = 27/64 = 0.421875$?} Every known odd-weight lower bound satisfies $\lambda^*(d, s) \le 27/64$ (attained at $d = 2, s = 1, 3$), and asymptotically all known linear/thinned constructions stay below $1/e \approx 0.3679$. Can $(d+2)$-flat obstructions or higher Gowers norms push the uniform asymptotic ceiling below $1/e$?
 \item \textbf{Exact value of $\lambda^*(3, 3)$ and $\lambda^*(3, 2)$:} Theorem~\ref{thm:sturm} traps $\lambda^*(3, 3) \in [0.369140, 0.48349]$ and $\lambda^*(3, 2) \in [0.65625, 0.69497]$; closing either interval via flag-algebra or higher-flat bounds is a natural next target.
-\item \textbf{Uniform odd-weight hypercube vs.\ affine separation:} Since Alon, Axenovich, and Goldwasser's mod-$3$ layer construction gives $\lambda(d, s) \ge 2/3 - o_d(1)$ for $s \in \{\lfloor 2^d/3 \rfloor, \lceil 2^d/3 \rceil\}$~\cite{AAG2024,Xu2026}, Theorem~\ref{thm:universal} sharpens the asymptotic gap $\lambda(d, s) - \lambda^*(d, s)$ to $> 2/3 - 0.472067 > 0.1946$. Determining whether $\lambda(d, s) > \lambda^*(d, s)$ holds for \emph{every} odd $s$ and every $d \ge 2$ remains open.
+\item \textbf{Uniform odd-weight hypercube vs.\ affine separation:} Since Alon, Axenovich, and Goldwasser's mod-$3$ layer construction gives $\lambda(d, s) \ge 2/3 - o_d(1)$ for $s \in \{\lfloor 2^d/3 \rfloor, \lceil 2^d/3 \rceil\}$~\cite{AAG2024,Xu2026}, Theorem~\ref{thm:universal} sharpens the asymptotic gap $\lambda(d, s) - \lambda^*(d, s)$ to $\ge 2/3 - B(0) > 0.1946$. Determining whether $\lambda(d, s) > \lambda^*(d, s)$ holds for \emph{every} odd $s$ and every $d \ge 2$ remains open.
 \end{enumerate}
 
 \begin{thebibliography}{9}

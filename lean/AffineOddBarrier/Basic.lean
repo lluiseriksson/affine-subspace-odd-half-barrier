@@ -126,7 +126,7 @@ def hitParity (xi : List Bool) : List (List Bool) → Bool
   | [] => false
   | x :: xs => xor (boolDot xi x) (hitParity xi xs)
 
-/-- **Core F_2 Parity-Sum Lemma (Lemma 1 algebraic core):**
+/-- **Core F_2 Parity-Sum Lemma (Lemma 5 algebraic core):**
     For EVERY subset `B` of `F_2^r` and EVERY dual functional `ξ`,
     the parity of `|{x ∈ B : ⟨ξ, x⟩ = 1}|` equals `⟨ξ, ∑_{x ∈ B} x⟩`!
     Hence if `|B ∩ H_{ξ,1}| = s` is ODD, then `⟨ξ, ∑_{x ∈ B} x⟩ = true`. -/

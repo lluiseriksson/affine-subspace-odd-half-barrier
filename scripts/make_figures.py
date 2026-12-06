@@ -65,11 +65,11 @@ def main():
     ax1.plot(ds, b_univ, "o-", color="#1f77b4", markersize=5.0, linewidth=1.7,
              label=r"Thm. 1 universal UB $B(\varepsilon_d)$ (all odd $s$)")
     ax1.scatter([3, 4], [0.48349, 0.46142], marker="D", s=44, color="#2ca02c", zorder=5,
-                label=r"Thm. 3 Sturm UB for $s{=}3$: $0.4835$, $0.4614$")
+                label=r"Thm. 3 Sturm UB ($s{=}3$): $0.48349$, $0.46142$")
     ax1.axhline(0.46621, color="#2ca02c", linestyle="-.", linewidth=1.0, alpha=0.85,
                 label=r"Thm. 4 limit ($s{=}3$): $\leq 0.46621$")
     ax1.plot(ds, lb_c38, "^-", color="#9467bd", markersize=4.5, linewidth=1.3,
-             label=r"Cycle 38 universal LB ($> 0.3262$)")
+             label=r"Eriksson [5] universal LB ($> 0.326186$)")
     ax1.plot(ds, c_d_prior, "s:", color="#8c564b", markersize=3.8, linewidth=1.1, alpha=0.8,
              label=r"Prior LB $c_d \to c_\infty \approx 0.2888$")
     ax1.fill_between(ds, lb_c38, b_univ, color="#1f77b4", alpha=0.09)
@@ -77,7 +77,7 @@ def main():
     ax1.annotate(r"$d{=}3$: $B(\frac{1}{15}) \approx 0.4916$", xy=(3, b_univ[0]), xytext=(4.3, 0.509),
                  fontsize=7.6, color="#1f77b4",
                  arrowprops=dict(arrowstyle="->", color="#1f77b4", lw=0.8))
-    ax1.annotate(r"$\lambda^*(4,3) \leq 0.4614$", xy=(4, 0.46142), xytext=(4.8, 0.436),
+    ax1.annotate(r"$\lambda^*(4,3) \leq 0.46142$", xy=(4, 0.46142), xytext=(4.8, 0.436),
                  fontsize=7.6, color="#2ca02c",
                  arrowprops=dict(arrowstyle="->", color="#2ca02c", lw=0.8))
 
@@ -107,9 +107,9 @@ def main():
              label=r"Sturm cert. $P_{3,3}(k)$ ($\max_\alpha \mathbb{E}[P_{3,3}] < 0.48349$)")
     ax2.scatter(ks, p_pts, color="#2ca02c", s=22, zorder=5)
     ax2.axhline(16 / 30.0, color="#d62728", linestyle=":", linewidth=1.0,
-                label=r"Lemma 1 cap at $k{=}2s$: $\frac{8}{15} \approx 0.5333$")
+                label=r"Lemma 5 cap at $k{=}2s$: $\frac{8}{15} \approx 0.5333$")
     ax2.axhline(8 / 30.0, color="#1f77b4", linestyle="--", linewidth=1.0,
-                label=r"Lemma 1 cap at even $k \neq 2s$: $\frac{4}{15} \approx 0.2667$")
+                label=r"Lemma 5 cap at even $k \neq 2s$: $\frac{4}{15} \approx 0.2667$")
 
     ax2.annotate(r"$k{=}6$: $\frac{16}{30}$", xy=(6, 16/30), xytext=(7.8, 0.545),
                  fontsize=7.6, color="#d62728",

@@ -2,15 +2,15 @@
 """
 verify_independent.py
 Independent cross-check verifier for Cycle 39 (ARR-2026-6FHCM1TDVP3RGGQ4) using distinct algorithms:
-  1. Exhaustive brute-force enumeration of ALL C(16, k) subsets of F_2^4 (k = 0..12) verifying
+  1. Exhaustive brute-force enumeration of ALL 2^16 = 65,536 subsets of F_2^4 verifying
      the exact hyperplane-count vectors c_{3,3}(k) and c_{3,2}(k) used in Theorem 3 and checking
-     Lemma 1's Parity-Sum caps on every subset.
-  2. Exhaustive affine isomorphism classification in F_2^3, F_2^4, F_2^5, F_2^6 proving exact
-     limiting hyperplane densities c_{infty,3}(k) for k = 3, 4, 5, 6, 7 (Theorem 4).
+     Lemma 5's Parity-Sum caps on every subset.
+  2. Representative checks for the affine isomorphism classification in Proposition 9
+     ((k=5, m=4) and (k=7, m=5, 6), combined with test_1 for m=4 and prose counts for m=3).
   3. Independent Bernstein-basis positivity certification (distinct from Sturm's theorem!) for
      all polynomial inequalities in Theorems 3 and 4.
-  4. Direct finite-n evaluation of exact affine 3-flat and 4-flat statistics in F_2^5 on explicit
-     subsets (parity layers, syndrome codes, and quadratic Boolean sets), confirming Theorem 2.
+  4. Direct finite-n evaluation of exact affine 3-flat statistics in F_2^5 (all 620 3-flats) on
+     5 structured subsets (parity layers, syndrome codes, and quadratic Boolean sets), confirming Theorem 2.
 
 Zero floating-point operations; Python standard library only.
 """

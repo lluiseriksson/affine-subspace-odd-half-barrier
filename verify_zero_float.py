@@ -4,8 +4,8 @@ verify_zero_float.py
 Primary AST-audited zero-float exact-rational (fractions.Fraction) verification suite for Cycle 39
 (ARR-2026-6FHCM1TDVP3RGGQ4):
   1. Theorem 1: Exact squared-radical brackets on closed-form B(eps_d) for d = 3..12 and d -> infty,
-     strict monotonicity in d, and exact rational SOS certification of G_d(a, b) >= v0 - m_d*a
-     across the triangle {a >= 0, b >= 0, a + b <= 1}.
+     strict monotonicity in d, and exact rational grid verification of G_d(a, b) >= v0 - m_d*a
+     across 861 simplex points (41x41 grid, tolerance 10^(-20)) for d in {3, 4, 5, infty}.
   2. Theorem 2: Exact finite-n error coefficient (1 + eps_d)/(4*(1 - m(eps_d))) < 1/3 for all d >= 3,
      and exact finite-n breaking of 1/2 for n >= d + 6 (d = 3) and n >= d + 5 (d >= 4).
   3. Theorem 3: Exact pointwise P(k) >= c(k) AND exact pure-Fraction Sturm sequence real-root
@@ -16,8 +16,8 @@ Primary AST-audited zero-float exact-rational (fractions.Fraction) verification 
   4. Theorem 4: Exact pointwise P(k) >= c_{infty,3}(k) for k = 0..35, strict forward-difference
      positivity for all k >= 29, pure-Fraction Sturm certification of Q_P(lam) < 46621/100000 on
      [0, 18], and exact Chebyshev tail bound 85/294 < 46621/100000 on lam >= 18.
-  5. Exhaustive verification of the F_2 Parity-Sum Lemma on F_2^3 (all 2^8 subsets) and
-     self-convolution defect inequality on rational simplex grids.
+  5. Exhaustive verification of the F_2 Parity-Sum Lemma (Lemma 5) on F_2^3 (all 2^8 subsets) and
+     self-convolution defect inequality (Lemma 6) on rational simplex grids.
 
 Pure Python stdlib; zero floating-point arithmetic anywhere.
 """
@@ -344,7 +344,7 @@ def test_4_theorem4_poisson_s3_asymptotic():
     Qp = [yp[0] + yp[4] * Fraction(1, 2), yp[1], yp[2] / 2, yp[3] / 6]
     assert_poly_strictly_positive(poly_sub([Tp], Qp), Fraction(0), Fraction(18), "Poisson s=3 [0,18]")
     # Chebyshev tail on lam >= 18: for k >= 12, c_{infty,3}(k) <= 12/(2*36) = 1/6;
-    # P(Y <= 11) <= lam / (lam - 11)^2 <= 18 / 49 (decreasing on lam >= 18 since d/dlam = (11-lam)/(lam-11)^3 < 0)
+    # P(Y <= 11) <= lam / (lam - 11)^2 <= 18 / 49 (decreasing on lam >= 18 since d/dlam = -(lam + 11)/(lam - 11)^3 < 0)
     cheb = Fraction(1, 6) + Fraction(1, 3) * Fraction(18, 49)
     assert cheb == Fraction(85, 294) and cheb < Tp
     b0_lo, _ = B_bracket(Fraction(0))
@@ -353,8 +353,8 @@ def test_4_theorem4_poisson_s3_asymptotic():
 
 
 def test_5_parity_sum_and_self_conv_exhaustive():
-    print("[5/5] Exhaustive verification of Lemma 1 on all 256 subsets of F_2^3 and Lemma 2 on simplex...")
-    # Lemma 1 on F_2^3 (d=2, 14 affine 2-flats): for every even-size B, every odd s in {1, 3}:
+    print("[5/5] Exhaustive verification of Lemma 5 on all 256 subsets of F_2^3 and Lemma 6 on simplex...")
+    # Lemma 5 on F_2^3 (d=2, 14 affine 2-flats): for every even-size B, every odd s in {1, 3}:
     for mask in range(256):
         B = [x for x in range(8) if (mask >> x) & 1]
         k = len(B)
@@ -395,7 +395,7 @@ def test_5_parity_sum_and_self_conv_exhaustive():
                             if (i + j) % 2 == 0 and (i + j) != 6
                         )
                         assert p_bad >= (e * e) / 2 + 2 * a * b + (b * b) / 2
-    print("      PASS: Lemma 1 (all 256 subsets of F_2^3) and Lemma 2 (all 252 simplex points) exact.")
+    print("      PASS: Lemma 5 (all 256 subsets of F_2^3) and Lemma 6 (all 252 simplex points) exact.")
 
 
 def main():
