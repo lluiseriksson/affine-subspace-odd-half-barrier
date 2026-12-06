@@ -1,0 +1,471 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+
+\title{\textbf{Breaking the $1/2$ Barrier for Odd-Weight Affine Subspace Statistics in $\F_2^n$ via Parity-Sum Obstructions and Self-Convolution}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers $n \ge d \ge 2$ and $1 \le s \le 2^d - 1$, let $\lambda^*(n, d, s)$ denote the maximum fraction of affine $d$-flats $F \subseteq \F_2^n$ intersecting a subset $A \subseteq \F_2^n$ in exactly $s$ points, and let $\lambda^*(d, s) = \lim_{n \to \infty} \lambda^*(n, d, s)$. While even weights $s = j \cdot 2^k$ ($k \ge 1$) satisfy $\lambda^*(d, s) = 1 - \Theta(2^{-k})$~\cite{Xu2026,CXZ2026} and $s = 1$ satisfies $\lambda^*(d, 1) = (1 - 2^{-d})^{2^d - 1}$~\cite{CXZ2026}, for general odd $s$ the only previously known upper bound was Xu's parity barrier $\lambda^*(d, s) \le 1/2$~\cite[Theorem~1.3]{Xu2026}, leaving no upper bound strictly below $1/2$ for any odd $3 \le s \le 2^d - 3$.
+
+We shatter the $1/2$ barrier uniformly across every dimension $d \ge 2$ and every odd $1 \le s \le 2^d - 1$. First, via a two-line $\F_2$ parity-sum obstruction on $(d+1)$-flats combined with a self-convolution defect inequality over parallel $d$-flats $H = (x + U) \sqcup (y + U)$ and a global simplex linear minorant, we prove that for every $d \ge 3$ and every odd $1 \le s \le 2^d - 1$ (with $\varepsilon_d := (2^{d+1} - 1)^{-1} \le 1/15$),
+\[
+\lambda^*(d, s) \;\le\; B(\varepsilon_d) \;:=\; \frac{7 + 3\varepsilon_d}{2\!\left(6 + 6\varepsilon_d + \sqrt{2(1 - 3\varepsilon_d)(1 - 7\varepsilon_d)}\right)} \;<\; \frac{1}{2}.
+\]
+In particular, $\sup_{d \ge 2,\, s\text{ odd}} \lambda^*(d, s) \le B(1/15) = \frac{27}{47} - \frac{9\sqrt{3}}{188} < 0.491551$ and $\limsup_{d \to \infty} \max_{s\text{ odd}} \lambda^*(d, s) \le B(0)$ $= \frac{7(6 - \sqrt{2})}{68} < 0.472067$, narrowing the asymptotic odd-weight window (with~\cite{ErikssonC38}) from $[0.2887, 0.5]$ to $[0.326186, 0.472067]$. Second, we obtain an explicit finite-$n$ bound $\lambda^*(n, d, s) < B(\varepsilon_d) + \frac{1}{3(2^{n-d} - 1)}$ valid for every $n > d \ge 3$, breaking $1/2$ already at $n \ge d + 6$ ($d = 3$) and $n \ge d + 5$ ($d \ge 4$). Third, combining the parity-sum obstruction, Parseval's identity on $\F_2^{d+1}$, exact hyperplane counts, and $4$-moment $U^2$-norm identities, we construct Sturm-certified exact rational polynomial upper bounds proving $\lambda^*(3, 3) = \lambda^*(3, 5) \le 48349/100000$ ($0.48349$), $\lambda^*(4, 3) = \lambda^*(4, 13) \le 23071/50000$ ($0.46142$), and (for even weight $k = 1$) $\lambda^*(3, 2) = \lambda^*(3, 6) \le 69497/100000$ ($0.69497$). Fourth, an exact affine isomorphism classification for $k \in \{3, \dots, 7\}$ yields $\limsup_{d \to \infty} \lambda^*(d, 3) \le 46621/100000$ ($0.46621 < B(0)$). Core $\F_2$ parity-sum invariance, the pure-integer sum-of-squares simplex certificate, squared-radical brackets on $B(\varepsilon_d)$, finite-$n$ coefficients, and pointwise polynomial dominance are formally verified in constructive Lean~4.31.0 (23 theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}), while Sturm root-isolation, independent Bernstein positivity, exhaustive $\F_2^4$ counts ($65{,}536$ subsets), and finite-$n$ $\F_2^5$ checks are certified by dual AST-audited zero-float Python verifiers.
+\end{abstract}
+
+\section{Introduction}
+
+Let $n \ge d \ge 1$ and $0 \le s \le 2^d$ be integers. Motivated by the axis-aligned hypercube statistics program of Alon, Axenovich, and Goldwasser~\cite{AAG2024} (building on Goldwasser--Hansen~\cite{GH2024}; see also Bodn\'ar--Pikhurko~\cite{BP2025} and~\cite{ErikssonC37,ErikssonC38}), Xu~\cite{Xu2026} introduced the basis-invariant affine subspace statistics constant
+\[
+\lambda^*(n, d, s, A) \;:=\; \Prob_{F \in \mathrm{Aff}(n, d)}\bigl(|F \cap A| = s\bigr), \qquad
+\lambda^*(n, d, s) \;:=\; \max_{A \subseteq \F_2^n} \lambda^*(n, d, s, A),
+\]
+where $\mathrm{Aff}(n, d)$ is the family of all affine $d$-flats $F = x_0 + U \subseteq \F_2^n$ ($\dim U = d$). Standard averaging over $(n-1)$-flats shows that $\lambda^*(n, d, s)$ is non-increasing in $n$, so the asymptotic limit $\lambda^*(d, s) := \lim_{n \to \infty} \lambda^*(n, d, s)$ exists and satisfies $\lambda^*(d, s) \le \lambda(d, s)$ against the axis-aligned hypercube constant~\cite{Xu2026}.
+
+The asymptotic behavior of $\lambda^*(d, s)$ splits sharply by the $2$-adic valuation of $s$:
+\begin{itemize}
+\item For \emph{even} $s = j \cdot 2^k$ ($j$ odd, $k \ge 1$), Xu~\cite[Theorem~1.1, Proposition~1.2]{Xu2026} established $\lambda^*(d, s) = 1 - \Theta(2^{-k})$ and exact $\lambda^*(d, 2^{d-1}) = 1 - 2^{-d}$ (Theorem~1.4), and Chao, Xu, and Zakharov~\cite[Theorem~1.2]{CXZ2026} determined the sharp leading term $\lambda^*(d, j \cdot 2^k) = 1 - (1 - 2^{-(d-k)})2^{-k} + O(2^{-3k/2})$ for large $k$.
+\item For $s = 1$ (and $2^d - 1$ by complementation), Chao, Xu, and Zakharov~\cite[Theorem~1.3]{CXZ2026} used the Gowers--Cauchy--Schwarz inequality to prove the exact identity $\lambda^*(d, 1) = (1 - 2^{-d})^{2^d - 1} \to 1/e$, which strictly separates from $\lambda(d, 1)$ for all $d \ge 2$~\cite{ErikssonC37}.
+\item For \emph{general odd} $s \in \{3, 5, \dots, 2^d - 3\}$, however, Xu~\cite[Lemma~4.1, Theorem~1.3]{Xu2026} proved the parity upper bound
+\[
+\Prob_{F \in \mathrm{Aff}(n, d)}\bigl(|F \cap A|\text{ is odd}\bigr) \;\le\; \frac{1}{2} + \frac{1}{2(2^{n - d + 1} - 1)}, \qquad\text{hence}\qquad \lambda^*(d, s) \;\le\; \frac{1}{2},
+\]
+leaving open whether $\lambda^*(d, s)$ could even approach $1/2$ for odd $s \ge 3$. On the lower-bound side, Alon--Axenovich--Goldwasser~\cite{AAG2024} and Xu~\cite{Xu2026} gave $\lambda^*(d, s) \ge c_d \to c_\infty \approx 0.288788$, which was recently lifted to $\lambda^*(d, s) \ge \frac{9}{8} c_d$ and further to $> 0.32618656$ via fiber-thinned syndrome codes and rank-$(d-3)$ translation-pair bisection~\cite{ErikssonC38}.
+\end{itemize}
+
+\subsection{Main Results}
+
+In this paper we shatter Xu's $1/2$ upper barrier uniformly for every dimension $d \ge 2$ and every odd weight $s$, and derive sharper exact polynomial certificates for small dimensions and $s = 3$.
+
+\begin{theorem}[Universal Uniform Breaking of the $1/2$ Barrier]\label{thm:universal}
+For every integer $d \ge 3$ and every odd integer $1 \le s \le 2^d - 1$, let $\varepsilon_d := (2^{d+1} - 1)^{-1} \le 1/15$. Then
+\begin{equation}\label{eq:thm1}
+\lambda^*(d, s) \;\le\; B(\varepsilon_d) \;:=\; \frac{7 + 3\varepsilon_d}{2\!\left(6 + 6\varepsilon_d + \sqrt{2(1 - 3\varepsilon_d)(1 - 7\varepsilon_d)}\right)} \;<\; \frac{1}{2}.
+\end{equation}
+The function $B(\varepsilon)$ is strictly increasing on $[0, 1/15]$. Consequently:
+\begin{enumerate}
+\item Across \emph{every} $d \ge 2$ and \emph{every} odd $1 \le s \le 2^d - 1$,
+\[
+\sup_{d \ge 2,\; s\text{ odd}} \lambda^*(d, s) \;\le\; B\!\left(\tfrac{1}{15}\right) \;=\; \frac{27}{47} - \frac{9\sqrt{3}}{188} \;=\; 0.49155075\ldots \;<\; 0.491551 \;<\; \frac{1}{2}.
+\]
+\item Asymptotically as $d \to \infty$, uniformly over all odd $s$,
+\[
+\limsup_{d \to \infty}\; \max_{\substack{1 \le s \le 2^d - 1 \\ s\text{ odd}}} \lambda^*(d, s) \;\le\; B(0) \;=\; \frac{7(6 - \sqrt{2})}{68} \;=\; 0.47206625\ldots \;<\; 0.472067 \;<\; \frac{1}{2}.
+\]
+\end{enumerate}
+\end{theorem}
+
+The exact mechanism behind Theorem~\ref{thm:universal} is elementary and completely general. Passing from a random $d$-flat $F$ to a random $(d+1)$-flat $H \supset F$ reveals a sharp \emph{parity-sum obstruction} (Lemma~\ref{lem:parity-sum}): whenever $|A \cap H|$ is even and not equal to $2s$, at most $2^d$ out of $2(2^{d+1} - 1)$ affine $d$-subflats of $H$ can hit $A$ in $s$ points (an upper cap of $\frac{1}{4} + \frac{\varepsilon_d}{4}$, half the $1/2$ parity ceiling!). Writing $H = (x + U) \sqcup (y + U)$ as a pair of parallel $d$-flats then forces the self-convolution of the coset-cardinality distribution $p(U)$ to place substantial mass on $\{Y\text{ even},\, Y \ne 2s\}$ (Lemma~\ref{lem:self-conv}), which feeds back into $\lambda^*(n, d, s, A) = \E_U[p_s(U)]$ via an exact global linear minorant on the probability triangle (Lemma~\ref{lem:triangle}).
+
+Because every step of the proof operates directly at finite $n$, we immediately obtain a quantitative finite-$n$ refinement of Xu's Lemma~4.1~\cite{Xu2026}.
+
+\begin{theorem}[Explicit Quantitative Finite-$n$ Bound]\label{thm:finite-n}
+For every integer $n > d \ge 3$ and every odd integer $1 \le s \le 2^d - 1$, letting $m(\varepsilon_d) := \frac{1 - 3\varepsilon_d}{4} - \frac{1}{8}\sqrt{2(1 - 3\varepsilon_d)(1 - 7\varepsilon_d)}$,
+\begin{equation}\label{eq:thm2}
+\lambda^*(n, d, s) \;\le\; B(\varepsilon_d) + \frac{1 + \varepsilon_d}{4(1 - m(\varepsilon_d))(2^{n - d} - 1)} \;<\; B(\varepsilon_d) + \frac{1}{3(2^{n - d} - 1)}.
+\end{equation}
+In particular, $\lambda^*(n, d, s) < 1/2$ holds strictly already at $n \ge d + 6$ for $d = 3$ and at $n \ge d + 5$ for every $d \ge 4$.
+\end{theorem}
+
+Next, combining Lemma~\ref{lem:parity-sum} with Parseval's identity on $\F_2^{d+1}$, exhaustive hyperplane counts in $\F_2^4$, and the exact $4$-moment $U^2$-norm identities of $|A \cap H|$, we construct explicit rational degree-$4$ (and degree-$3$) dominating polynomials certified globally over all subset densities $\alpha \in [0, 1]$ by exact rational Sturm root-isolation and independently by Bernstein subdivision.
+
+\begin{theorem}[Sturm-Certified Global Polynomial Upper Bounds]\label{thm:sturm}
+The following explicit upper bounds hold:
+\begin{enumerate}
+\item $\lambda^*(3, 3) = \lambda^*(3, 5) \le \dfrac{48349}{100000} = 0.48349$ (improving Theorem~\ref{thm:universal}'s $0.491551$ by $> 0.0080$).
+\item $\lambda^*(4, 3) = \lambda^*(4, 13) \le \dfrac{23071}{50000} = 0.46142$ (improving Theorem~\ref{thm:universal}'s $0.481063$ by $> 0.0196$).
+\item For even weight $s \in \{2, 6\}$ at $d = 3$ ($2$-adic valuation $k = 1$), $\lambda^*(3, 2) = \lambda^*(3, 6) \le \dfrac{69497}{100000} = 0.69497$, closing to within $0.03872$ of the lower bound $c(3, 1) = 21/32 = 0.65625$.
+\end{enumerate}
+\end{theorem}
+
+Finally, classifying all affine isomorphism classes of $k$-point subsets of $\F_2^m$ for $k \in \{3, 4, 5, 6, 7\}$ gives exact limiting hyperplane densities $c_{\infty, 3}(k)$, breaking $B(0) = 0.472067$ asymptotically for $s = 3$.
+
+\begin{theorem}[Exact Small-$k$ Limiting Densities and Poisson-Scale Bound for $s = 3$]\label{thm:poisson}
+Let $c_{\infty, 3}(k)$ denote the limiting ($d \to \infty$) maximum fraction of affine $d$-subflats of $\F_2^{d+1}$ intersecting a $k$-element subset $B \subseteq \F_2^{d+1}$ in exactly $3$ points. Then
+\[
+c_{\infty, 3}(3) = \frac{1}{8}, \qquad c_{\infty, 3}(4) = \frac{1}{4}, \qquad c_{\infty, 3}(5) = \frac{3}{8}, \qquad c_{\infty, 3}(6) = \frac{1}{2}, \qquad c_{\infty, 3}(7) = \frac{7}{16}.
+\]
+Combining these exact values with Parseval's bound for $k \ge 8$, a single Sturm-certified rational cubic-plus-parity certificate on $\lambda \in [0, 18]$, and Chebyshev's inequality on $\lambda > 18$ yields
+\begin{equation}\label{eq:thm4}
+\limsup_{d \to \infty} \lambda^*(d, 3) \;\le\; \frac{46621}{100000} \;=\; 0.46621 \;<\; B(0) \;=\; 0.472066\ldots.
+\end{equation}
+\end{theorem}
+
+Figure~\ref{fig:barrier} illustrates the narrowed odd-weight window across $d = 3, \dots, 12$ and the exact $\F_2^4$ hyperplane profile $c_{3,3}(k)$ alongside the Sturm certificate $P_{3,3}(k)$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_odd_half_barrier.pdf}
+\caption{\textbf{(a)}~Closing the universal odd-weight affine-subspace window across $d = 3, \dots, 12$: Xu's $1/2$ barrier~\cite{Xu2026}, Theorem~\ref{thm:universal}'s closed-form upper bound $B(\varepsilon_d) \to \frac{7(6-\sqrt{2})}{68} \approx 0.4721$, Theorems~\ref{thm:sturm}--\ref{thm:poisson}'s sharper $s = 3$ bounds ($0.48349$ at $d = 3$, $0.46142$ at $d = 4$, $0.46621$ asymptotic), and the Cycle~38 universal lower bound ($> 0.326186$)~\cite{ErikssonC38}. \textbf{(b)}~Exact $\F_2^4$ hyperplane-count profile $c_{3,3}(k)$ showing the sharp Lemma~\ref{lem:parity-sum} drop from $16/30$ at $k = 6$ down to $\le 8/30$ for all other even $k$, dominated by the Sturm-certified degree-$4$ polynomial $P_{3,3}(k)$.}
+\label{fig:barrier}
+\end{figure}
+
+\section{Parity-Sum Obstruction and Self-Convolution (Proofs of Theorems~\ref{thm:universal} and~\ref{thm:finite-n})}
+
+Fix integers $n > d \ge 2$ and an odd integer $1 \le s \le 2^d - 1$. For any affine $(d+1)$-flat $H \subseteq \F_2^n$ and any subset $B \subseteq H$, let $M_s(B; H)$ denote the number of affine $d$-subflats $F \subset H$ satisfying $|F \cap B| = s$. Since $H$ has exactly $2(2^{d+1} - 1)$ affine $d$-subflats (partitioned into $2^{d+1} - 1$ parallel pairs), define $c_{d, s}(k)$ to be the maximum of $M_s(B; H) / (2(2^{d+1} - 1))$ over all $k$-element subsets $B \subseteq H$.
+
+\begin{lemma}[$\F_2^{d+1}$ Parity-Sum Obstruction and Parseval Cap]\label{lem:parity-sum}
+Let $d \ge 2$, let $1 \le s \le 2^d - 1$ be odd, set $\varepsilon_d := (2^{d+1} - 1)^{-1}$, and let $B \subseteq \F_2^{d+1}$ have cardinality $k = |B| \in \{0, 1, \dots, 2^{d+1}\}$. Then:
+\begin{enumerate}
+\item If $k < s$ or $k > s + 2^d$, then $M_s(B; \F_2^{d+1}) = 0$.
+\item If $k$ is odd, then $M_s(B; \F_2^{d+1}) \le 2^{d+1} - 1$, i.e., $\dfrac{M_s(B; \F_2^{d+1})}{2(2^{d+1} - 1)} \le \dfrac{1}{2}$.
+\item If $k = 2s$, then $M_s(B; \F_2^{d+1}) \le 2^{d+1}$, i.e., $\dfrac{M_s(B; \F_2^{d+1})}{2(2^{d+1} - 1)} \le \dfrac{1}{2} + \dfrac{\varepsilon_d}{2}$.
+\item If $k$ is even and $k \ne 2s$, then $M_s(B; \F_2^{d+1}) \le 2^d$, i.e., $\dfrac{M_s(B; \F_2^{d+1})}{2(2^{d+1} - 1)} \le \dfrac{1}{4} + \dfrac{\varepsilon_d}{4}$.
+\item For every $k \ne 2s$, $M_s(B; \F_2^{d+1}) \le \left\lfloor \dfrac{k(2^{d+1} - k)}{(k - 2s)^2} \right\rfloor$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Identify $H \cong \F_2^{d+1}$ by translating one point of $H$ to $0$. The $2(2^{d+1} - 1)$ affine $d$-subflats of $\F_2^{d+1}$ partition into $2^{d+1} - 1$ parallel pairs $(F_{\xi, 0}, F_{\xi, 1})$ indexed by $\xi \in \F_2^{d+1} \setminus \{0\}$, where $F_{\xi, b} = \{x \in \F_2^{d+1} : \langle \xi, x \rangle = b\}$. Write $a_\xi = |B \cap F_{\xi, 0}|$ and $b_\xi = |B \cap F_{\xi, 1}|$, so $a_\xi + b_\xi = k$ and $0 \le a_\xi, b_\xi \le 2^d$.
+
+Part~(1) is immediate because $a_\xi \le k$ and $a_\xi = k - b_\xi \ge k - 2^d$. For part~(2), when $k$ is odd, $a_\xi + b_\xi = k$ is odd, so at most one of $\{a_\xi, b_\xi\}$ is odd and hence at most one can equal $s$; summing over all $2^{d+1} - 1$ nonzero $\xi$ gives $M_s(B; \F_2^{d+1}) \le 2^{d+1} - 1$.
+
+For parts~(3) and~(4), suppose $k$ is even and define $v_B := \sum_{x \in B} x \in \F_2^{d+1}$ (which is invariant under translating $B \mapsto B + x_0$ because $|B| = k$ is even). Whenever either $a_\xi = s$ or $b_\xi = s$, parity of $a_\xi + b_\xi = k$ forces \emph{both} $a_\xi$ and $b_\xi$ to be odd, and in particular
+\[
+\langle \xi, v_B \rangle \;=\; \sum_{x \in B} \langle \xi, x \rangle \;\equiv\; |B \cap F_{\xi, 1}| \;=\; b_\xi \;\equiv\; 1 \pmod{2}.
+\]
+If $v_B = 0$, no $\xi \ne 0$ satisfies $\langle \xi, v_B \rangle = 1$, so $M_s(B; \F_2^{d+1}) = 0$. If $v_B \ne 0$, the linear functional $\xi \mapsto \langle \xi, v_B \rangle$ is surjective onto $\F_2$, so exactly $2^d$ vectors $\xi \in \F_2^{d+1} \setminus \{0\}$ satisfy $\langle \xi, v_B \rangle = 1$. When $k = 2s$, each such $\xi$ contributes $2$ subflats ($a_\xi = b_\xi = s$), giving $M_s(B; \F_2^{d+1}) \le 2 \cdot 2^d = 2^{d+1}$. When $k \ne 2s$, at most one of $\{a_\xi, b_\xi\}$ can equal $s$, so each such $\xi$ contributes at most $1$ subflat, giving $M_s(B; \F_2^{d+1}) \le 2^d$.
+
+For part~(5), let $\Delta_\xi := a_\xi - b_\xi = \sum_{x \in B} (-1)^{\langle \xi, x \rangle}$ for $\xi \in \F_2^{d+1}$. By Parseval's identity on $\F_2^{d+1}$,
+\[
+\sum_{\xi \in \F_2^{d+1} \setminus \{0\}} \Delta_\xi^2 \;=\; 2^{d+1} \sum_{x \in \F_2^{d+1}} \mathbf{1}_B(x)^2 - \Delta_0^2 \;=\; k(2^{d+1} - k).
+\]
+Whenever $k \ne 2s$ and $a_\xi = s$ or $b_\xi = s$, at most one of $\{a_\xi, b_\xi\}$ equals $s$ and $|\Delta_\xi| = |a_\xi - b_\xi| = |k - 2s| \ge 1$. Hence each contributing $\xi$ adds $(k - 2s)^2$ to the Parseval sum, giving $M_s(B; \F_2^{d+1}) \le \lfloor k(2^{d+1} - k)/(k - 2s)^2 \rfloor$.
+\end{proof}
+
+Now fix $A \subseteq \F_2^n$ and sample a uniformly random affine $(d+1)$-flat $H \subseteq \F_2^n$ by first choosing a uniformly random $d$-dimensional linear subspace $U \in \mathrm{Gr}(n, d)$ and then choosing an unordered pair of distinct cosets $\{x + U, y + U\}$ uniformly from the $N := 2^{n - d} \ge 2$ parallel cosets of $U$, setting $H = (x + U) \sqcup (y + U)$. Conditional on $U$, let $X_x := |A \cap (x + U)| \in \{0, 1, \dots, 2^d\}$ and let $p_r(U) := \Prob_x(X_x = r)$ denote its empirical distribution. Set
+\[
+a(U) := p_s(U), \qquad b(U) := \sum_{\substack{r\text{ odd}\\ r \ne s}} p_r(U), \qquad e(U) := \sum_{r\text{ even}} p_r(U) = 1 - a(U) - b(U),
+\]
+so that $\lambda^*(n, d, s, A) = \E_U[a(U)]$ and $Y := |A \cap H| = X_x + X_y$.
+
+\begin{lemma}[Self-Convolution Defect Inequality]\label{lem:self-conv}
+For every $U \in \mathrm{Gr}(n, d)$ and every odd $1 \le s \le 2^d - 1$, letting $a = a(U)$, $b = b(U)$, $e = e(U)$, $N = 2^{n-d} \ge 2$, and $f(a, b) := \frac{1}{2} e^2 + 2ab + \frac{1}{2} b^2 = \frac{1}{2}(1 - a)^2 + (3a - 1)b + b^2$:
+\begin{align}
+\Prob(Y\text{ is even} \mid U) &\;\le\; (a + b)^2 + e^2, \label{eq:conv-even}\\
+\Prob(Y\text{ is even and } Y \ne 2s \mid U) &\;\ge\; f(a, b) - \frac{1 - a}{N - 1} \;\ge\; f(a, b) - \frac{1}{N - 1}. \label{eq:conv-bad}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $(X, X')$ denote two i.i.d.\ draws from $p(U)$. First compute the i.i.d.\ probabilities:
+\begin{itemize}
+\item $\Prob_{\mathrm{iid}}(X + X'\text{ is even}) = (a + b)^2 + e^2$.
+\item Since $s$ is odd, no even integer $r$ satisfies $r = 2s - r$. Thus the even integers in $\{0, \dots, 2^d\}$ partition into disjoint pairs $\{r, 2s - r\}$ ($r < s$, $r$ even) together with unpaired even integers that cannot sum to $2s$. By $2uv \le \frac{1}{2}(u + v)^2$ and superadditivity of squaring on non-negative reals,
+\[
+\Prob_{\mathrm{iid}}(X, X'\text{ even},\; X + X' = 2s) \;=\; \sum_{\substack{r < s\\ r\text{ even}}} 2 p_r p_{2s - r} \;\le\; \frac{1}{2}\sum_{\substack{r < s\\ r\text{ even}}} (p_r + p_{2s - r})^2 \;\le\; \frac{1}{2}\, e^2,
+\]
+whence $\Prob_{\mathrm{iid}}(X, X'\text{ even},\; X + X' \ne 2s) \ge \frac{1}{2} e^2$.
+\item Similarly, among odd pairs $(X, X')$ (total weight $(a + b)^2 = a^2 + 2ab + b^2$), every cross-pair with exactly one coordinate equal to $s$ has $X + X' \ne 2s$ (weight $2ab$), and the odd integers $r \ne s$ again pair disjointly into $\{r, 2s - r\}$ ($r < s$, $r$ odd), giving
+\[
+\Prob_{\mathrm{iid}}(X, X'\text{ odd},\; X + X' = 2s) \;=\; a^2 + \sum_{\substack{r < s\\ r\text{ odd}}} 2 p_r p_{2s - r} \;\le\; a^2 + \frac{1}{2}\, b^2,
+\]
+whence $\Prob_{\mathrm{iid}}(X, X'\text{ odd},\; X + X' \ne 2s) \ge 2ab + \frac{1}{2} b^2$.
+\end{itemize}
+Summing gives $\Prob_{\mathrm{iid}}(X + X'\text{ even},\; X + X' \ne 2s) \ge \frac{1}{2} e^2 + 2ab + \frac{1}{2} b^2 = f(a, b)$.
+
+To pass from i.i.d.\ draws to distinct cosets $x \ne y$, note that for any event $E$ of $(X_x, X_y)$, decomposing by whether $x = y$ (probability $1/N$) or $x \ne y$ gives
+\[
+\Prob_{\ne}(E) \;=\; \Prob_{\mathrm{iid}}(E) + \frac{\Prob_{\mathrm{iid}}(E) - \Prob_{\mathrm{diag}}(E)}{N - 1}.
+\]
+For $E_1 = \{X_x + X_y\text{ is even}\}$, the diagonal $X_x = X_y$ always has $2 X_x$ even ($\Prob_{\mathrm{diag}}(E_1) = 1 \ge \Prob_{\mathrm{iid}}(E_1)$), yielding~\eqref{eq:conv-even}. For $E_2 = \{X_x + X_y\text{ is even and } \ne 2s\}$, the diagonal lies in $E_2$ if and only if $X_x \ne s$ ($\Prob_{\mathrm{diag}}(E_2) = 1 - a$), so $\Prob_{\ne}(E_2) \ge \Prob_{\mathrm{iid}}(E_2) - \frac{1 - a}{N - 1} \ge f(a, b) - \frac{1 - a}{N - 1}$, proving~\eqref{eq:conv-bad}.
+\end{proof}
+
+\begin{lemma}[Global Simplex Linear Minorant]\label{lem:triangle}
+For every $\varepsilon \in [0, 1/15]$, define on the probability triangle $\Delta := \{(a, b) \in \R^2 : a \ge 0,\; b \ge 0,\; a + b \le 1\}$ the quadratic functional
+\[
+G_\varepsilon(a, b) \;:=\; \frac{1 + \varepsilon}{4}\, f(a, b) - \frac{\varepsilon}{2}\bigl((a + b)^2 + (1 - a - b)^2\bigr),
+\]
+together with the scalars
+\[
+v_0(\varepsilon) \;:=\; \frac{1 - 3\varepsilon}{16}, \qquad m(\varepsilon) \;:=\; \frac{1 - 3\varepsilon}{4} - \frac{1}{8}\sqrt{2(1 - 3\varepsilon)(1 - 7\varepsilon)}.
+\]
+Then $G_\varepsilon(a, b) \ge v_0(\varepsilon) - m(\varepsilon)\, a$ holds for every $(a, b) \in \Delta$.
+\end{lemma}
+\begin{proof}
+Set $D_\varepsilon(a, b) := G_\varepsilon(a, b) - (v_0(\varepsilon) - m(\varepsilon)\, a)$. Expanding $(a + b)^2 + (1 - a - b)^2 = 1 - 2(a + b) + 2(a + b)^2$ and $f(a, b) = \frac{1}{2}(1 - a)^2 + (3a - 1)b + b^2$ shows that the coefficient of $b^2$ in $D_\varepsilon(a, b)$ is $\frac{1 - 3\varepsilon}{4} > 0$ (since $\varepsilon \le 1/15 < 1/3$). Thus for every fixed $a \in [0, 1]$, $b \mapsto D_\varepsilon(a, b)$ is strictly convex with unique unconstrained minimizer
+\[
+b^*(a) \;=\; \frac{(1 - 3\varepsilon) - (3 - 5\varepsilon) a}{2(1 - 3\varepsilon)}.
+\]
+Note that $b^*(a) \ge 0$ if and only if $a \le a_{\mathrm{cut}} := \frac{1 - 3\varepsilon}{3 - 5\varepsilon} \in [\frac{3}{10}, \frac{1}{3}]$, and on $[0, a_{\mathrm{cut}}]$ we have $0 \le b^*(a) \le \frac{1}{2} < \frac{2}{3} \le 1 - a$, so $b^*(a)$ lies in $[0, 1 - a]$. We split into two intervals:
+\begin{enumerate}
+\item \emph{$a \in [a_{\mathrm{cut}}, 1]$:} Here $b^*(a) \le 0$, so by strict convexity in $b$, $\min_{b \in [0, 1 - a]} D_\varepsilon(a, b) = D_\varepsilon(a, 0)$. Direct algebra gives
+\[
+D_\varepsilon(a, 0) \;=\; \frac{1 - 7\varepsilon}{8}\, a^2 - \frac{1}{4}\sqrt{2(1 - 3\varepsilon)(1 - 7\varepsilon)}\, a + \frac{1 - 3\varepsilon}{16} \;=\; \frac{1 - 7\varepsilon}{8}\!\left(a - a^*\right)^2 \;\ge\; 0,
+\]
+where $a^* := \sqrt{\frac{1 - 3\varepsilon}{2(1 - 7\varepsilon)}} \in [\frac{1}{\sqrt{2}}, \frac{\sqrt{3}}{2}] \subset (0, 1)$ (since $1 - 7\varepsilon \ge 8/15 > 0$).
+\item \emph{$a \in [0, a_{\mathrm{cut}}]$:} Here $\min_{b \in [0, 1 - a]} D_\varepsilon(a, b) = D_\varepsilon(a, b^*(a))$, which is a quadratic polynomial in $a$ with leading coefficient
+\[
+-\frac{(1 + \varepsilon)(7 - 17\varepsilon)}{16(1 - 3\varepsilon)} \;<\; 0 \qquad (\text{since } \varepsilon \le 1/15 < 7/17).
+\]
+Hence $a \mapsto D_\varepsilon(a, b^*(a))$ is strictly concave on $[0, a_{\mathrm{cut}}]$. At the left endpoint $a = 0$, $b^*(0) = 1/2$ and $D_\varepsilon(0, 1/2) = G_\varepsilon(0, 1/2) - v_0(\varepsilon) = 0$. At the right endpoint $a = a_{\mathrm{cut}}$, $b^*(a_{\mathrm{cut}}) = 0$ and $D_\varepsilon(a_{\mathrm{cut}}, 0) = \frac{1 - 7\varepsilon}{8}(a_{\mathrm{cut}} - a^*)^2 > 0$. By concavity, $D_\varepsilon(a, b^*(a)) \ge 0$ for all $a \in [0, a_{\mathrm{cut}}]$.
+\end{enumerate}
+Combining both cases proves $D_\varepsilon(a, b) \ge 0$ on all of $\Delta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:universal} and~\ref{thm:finite-n}]
+Fix $n > d \ge 3$, odd $1 \le s \le 2^d - 1$, and any subset $A \subseteq \F_2^n$, and set $\varepsilon = \varepsilon_d = (2^{d+1} - 1)^{-1} \le 1/15$. Since a uniformly random $d$-flat $F \in \mathrm{Aff}(n, d)$ is generated by choosing $H \in \mathrm{Aff}(n, d+1)$ uniformly and then choosing a uniformly random $d$-subflat $F \subset H$, Lemma~\ref{lem:parity-sum}(2)--(4) yields
+\begin{align*}
+\lambda^*(n, d, s, A)
+&\;=\; \E_H\!\left[\frac{M_s(A \cap H; H)}{2(2^{d+1} - 1)}\right] \\
+&\;\le\; \frac{1}{2}\,\Prob(Y\text{ odd}) + \left(\frac{1}{2} + \frac{\varepsilon}{2}\right)\Prob(Y = 2s) + \left(\frac{1}{4} + \frac{\varepsilon}{4}\right)\Prob(Y\text{ even},\, Y \ne 2s).
+\end{align*}
+Using $\Prob(Y\text{ odd}) = 1 - \Prob(Y\text{ even})$ and $\Prob(Y = 2s) = \Prob(Y\text{ even}) - \Prob(Y\text{ even}, Y \ne 2s)$ simplifies the right-hand side identically to
+\[
+\lambda^*(n, d, s, A) \;\le\; \frac{1}{2} + \frac{\varepsilon}{2}\,\Prob(Y\text{ even}) - \frac{1 + \varepsilon}{4}\,\Prob(Y\text{ even},\, Y \ne 2s).
+\]
+Conditioning on $U \in \mathrm{Gr}(n, d)$ and applying Lemma~\ref{lem:self-conv} gives
+\[
+\lambda^*(n, d, s, A) \;\le\; \frac{1}{2} - \E_U\bigl[G_\varepsilon(a(U), b(U))\bigr] + \frac{1 + \varepsilon}{4(2^{n - d} - 1)}.
+\]
+By Lemma~\ref{lem:triangle}, $\E_U[G_\varepsilon(a(U), b(U))] \ge v_0(\varepsilon) - m(\varepsilon)\,\E_U[a(U)] = v_0(\varepsilon) - m(\varepsilon)\,\lambda^*(n, d, s, A)$. Rearranging (noting $m(\varepsilon) \le \frac{1}{4} < 1$) gives
+\[
+\bigl(1 - m(\varepsilon)\bigr)\lambda^*(n, d, s, A) \;\le\; \frac{1}{2} - v_0(\varepsilon) + \frac{1 + \varepsilon}{4(2^{n - d} - 1)}.
+\]
+Dividing by $1 - m(\varepsilon) = \frac{3 + 3\varepsilon}{4} + \frac{1}{8}\sqrt{2(1 - 3\varepsilon)(1 - 7\varepsilon)}$ and simplifying
+\[
+\frac{\frac{1}{2} - \frac{1 - 3\varepsilon}{16}}{1 - m(\varepsilon)}
+\;=\; \frac{7 + 3\varepsilon}{2\!\left(6 + 6\varepsilon + \sqrt{2(1 - 3\varepsilon)(1 - 7\varepsilon)}\right)} \;=\; B(\varepsilon)
+\]
+immediately yields the first inequality of~\eqref{eq:thm2}.
+
+For the simplified finite-$n$ error bound in Theorem~\ref{thm:finite-n}, note that $m(\varepsilon)$ is strictly increasing on $[0, 1/15]$ (since $m'(\varepsilon) = -\frac{3}{4} + \frac{10 - 42\varepsilon}{8\sqrt{2(1-3\varepsilon)(1-7\varepsilon)}} > 0$ because $(10 - 42\varepsilon)^2 - 72(1 - 3\varepsilon)(1 - 7\varepsilon) = 28 - 120\varepsilon + 252\varepsilon^2 \ge 20 > 0$). Hence $m(\varepsilon) \le m(1/15) = \frac{1}{5} - \frac{\sqrt{3}}{15} < \frac{1}{10}$ (as $15^2 = 225 < 300 = 3 \cdot 10^2$), so
+\[
+\frac{1 + \varepsilon}{4(1 - m(\varepsilon))} \;\le\; \frac{1 + 1/15}{4(1 - 1/10)} \;=\; \frac{8}{27} \;<\; \frac{1}{3},
+\]
+establishing~\eqref{eq:thm2}. Taking $n \to \infty$ yields~\eqref{eq:thm1}.
+
+To verify strict monotonicity of $B(\varepsilon)$ on $[0, 1/15]$, observe that the numerator $7 + 3\varepsilon$ is strictly increasing while $h(\varepsilon) := 6 + 6\varepsilon + \sqrt{2(1 - 3\varepsilon)(1 - 7\varepsilon)}$ satisfies $h'(\varepsilon) = 6 - \frac{10 - 42\varepsilon}{\sqrt{2(1 - 3\varepsilon)(1 - 7\varepsilon)}} < 0$ by the same inequality $28 - 120\varepsilon + 252\varepsilon^2 \ge 20 > 0$. Thus $B(\varepsilon)$ is strictly increasing on $[0, 1/15]$, with maximum $B(1/15) = \frac{27}{47} - \frac{9\sqrt{3}}{188} = 0.49155075\ldots < 1/2$ and infimum $B(0) = \frac{7(6 - \sqrt{2})}{68} = 0.47206625\ldots < 1/2$. Finally, for $d = 2$ and odd $s \in \{1, 3\}$, $\lambda^*(2, 1) = \lambda^*(2, 3) = 27/64 = 0.421875 < B(1/15)$~\cite{CXZ2026}, completing Theorem~\ref{thm:universal}. Table~\ref{tab:univ} lists exact algebraic expressions and strictly upward-rounded six-digit bounds across $d = 3, \dots, 10$ and $d \to \infty$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact closed-form universal upper bounds $B(\varepsilon_d)$ from Theorem~\ref{thm:universal} valid for \emph{every} odd $1 \le s \le 2^d - 1$, alongside the Cycle~38 universal lower bound~\cite{ErikssonC38}. All upper-bound decimals are rounded strictly upward and all lower-bound decimals are truncated strictly downward.}
+\label{tab:univ}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}clllll@{}}
+\toprule
+$d$ & $\varepsilon_d$ & Exact $B(\varepsilon_d)$ & Thm.~\ref{thm:universal} UB ($\le$) & Gap below $1/2$ ($\ge$) & Odd-$s$ window \\
+\midrule
+$3$ & $1/15$ & $\frac{27}{47} - \frac{9\sqrt{3}}{188}$ & $\mathbf{0.491551}$ & $0.008449$ & $[0.369140, 0.491551]$ \\
+$4$ & $1/31$ & $\frac{22}{37} - \frac{11\sqrt{21}}{444}$ & $\mathbf{0.481063}$ & $0.018937$ & $[0.347454, 0.481063]$ \\
+$5$ & $1/63$ & $\frac{444}{733} - \frac{37\sqrt{105}}{2932}$ & $\mathbf{0.476420}$ & $0.023580$ & $[0.336596, 0.476420]$ \\
+$6$ & $1/127$ & $\frac{1784}{2917} - \frac{223\sqrt{465}}{35004}$ & $\mathbf{0.474211}$ & $0.025789$ & $[0.331336, 0.474211]$ \\
+$7$ & $1/255$ & $\frac{2384}{3879} - \frac{149\sqrt{217}}{15516}$ & $\mathbf{0.473131}$ & $0.026869$ & $[0.328748, 0.473131]$ \\
+$8$ & $1/511$ & $\frac{5728}{9297} - \frac{179\sqrt{889}}{37188}$ & $\mathbf{0.472597}$ & $0.027403$ & $[0.327464, 0.472597]$ \\
+$10$ & $1/2047$ & $\frac{458624}{742997} - \frac{3583\sqrt{130305}}{8915964}$ & $\mathbf{0.472199}$ & $0.027801$ & $[0.326505, 0.472199]$ \\
+\midrule
+$\infty$ & $0$ & $\frac{7(6 - \sqrt{2})}{68}$ & $\mathbf{0.472067}$ & $0.027933$ & $[0.326186, 0.472067]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sturm-Certified Global Degree-4 Polynomial Bounds (Proof of Theorem~\ref{thm:sturm})}
+
+For any subset $A \subseteq \F_2^n$ of density $\alpha := |A| / 2^n \in [0, 1]$ with indicator $f = \mathbf{1}_A$ and Gowers $U^2$-norm $\|f\|_{U^2}^4 := \E_{x, a, b \in \F_2^n}[f(x)f(x+a)f(x+b)f(x+a+b)]$, let $H \in \mathrm{Aff}(n, d+1)$ ($d \ge 2$, $M := 2^{d+1}$) be uniformly random and set $Y := |A \cap H|$.
+
+\begin{lemma}[Exact Four-Moment Identities and $U^2$-Norm Upper Envelope]\label{lem:4mom}
+As $n \to \infty$ (with $d \ge 2$ fixed and $M = 2^{d+1}$), for any $A \subseteq \F_2^n$ of density $\alpha \in [0, 1]$,
+\begin{align}
+\E\!\left[\binom{Y}{j}\right] &\;=\; \binom{M}{j}\, \alpha^j + O(2^{d - n}) \qquad (j = 1, 2, 3), \label{eq:mom123}\\
+\E\!\left[\binom{Y}{4}\right] &\;=\; \frac{M(M-1)(M-2)}{24}\Bigl(\|f\|_{U^2}^4 + (M - 4)\,\alpha^4\Bigr) + O(2^{d - n}), \label{eq:mom4}
+\end{align}
+and $\|f\|_{U^2}^4$ satisfies the sharp universal envelope
+\begin{equation}\label{eq:u2-env}
+\alpha^4 \;\le\; \|f\|_{U^2}^4 \;\le\; u_{\max}(\alpha) \;:=\; \min\bigl(\alpha^3,\; \alpha - 3\alpha^2 + 3\alpha^3\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every $1$-, $2$-, or $3$-tuple of distinct points in an affine $(d+1)$-flat ($d + 1 \ge 3$) is affinely independent, so its marginal distribution over $H \in \mathrm{Aff}(n, d+1)$ is uniform over all distinct tuples in $\F_2^n$, giving~\eqref{eq:mom123}. Among all $M(M-1)(M-2)(M-3)$ ordered $4$-tuples of distinct points $(x_1, x_2, x_3, x_4) \in H^4$, exactly $M(M-1)(M-2)$ satisfy $x_1 + x_2 + x_3 + x_4 = 0$ (forming a uniform affine $2$-flat in $\F_2^n$, whose probability of lying in $A$ is $\|f\|_{U^2}^4 + O(2^{-n})$), while the remaining $M(M-1)(M-2)(M-4)$ are affinely independent (probability $\alpha^4 + O(2^{-n})$); dividing by $4! = 24$ yields~\eqref{eq:mom4}.
+
+For~\eqref{eq:u2-env}, the lower bound $\|f\|_{U^2}^4 = \sum_{\gamma} \widehat{f}(\gamma)^4 \ge \widehat{f}(0)^4 = \alpha^4$ drops all $\gamma \ne 0$. Since $f(x+a+b) \in \{0, 1\}$, we have $f(x)f(x+a)f(x+b)f(x+a+b) \le f(x)f(x+a)f(x+b)$, whose expectation over independent uniform $x, a, b \in \F_2^n$ is $\alpha^3$. Applying the identical upper bound to the complement $1 - f$ (density $1 - \alpha$) gives $\|1 - f\|_{U^2}^4 \le (1 - \alpha)^3$; expanding $\|1 - f\|_{U^2}^4 = 1 - 4\alpha + 6\alpha^2 - 4\alpha^3 + \|f\|_{U^2}^4$ (using $\E[f(x)f(x+a)f(x+b)] = \alpha^3$ and pairwise independence) yields $\|f\|_{U^2}^4 \le (1 - \alpha)^3 - 1 + 4\alpha - 6\alpha^2 + 4\alpha^3 = \alpha - 3\alpha^2 + 3\alpha^3$. Note that $\alpha^3 \le \alpha - 3\alpha^2 + 3\alpha^3$ for $\alpha \in [0, 1/2]$ and $\alpha - 3\alpha^2 + 3\alpha^3 \le \alpha^3$ for $\alpha \in [1/2, 1]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sturm}]
+For any polynomial-plus-parity upper function $P(k) = y_0 + y_1 k + y_2 \binom{k}{2} + y_3 \binom{k}{3} + y_4 \binom{k}{4} + y_{\mathrm{odd}} \mathbf{1}_{k\text{ odd}}$ with $y_4 \ge 0$, $y_{\mathrm{odd}} \ge 0$, and $P(k) \ge c_{d, s}(k)$ for every $k \in \{0, \dots, M\}$, Lemma~\ref{lem:4mom} together with Xu's parity bound $\Prob(Y\text{ odd}) \le 1/2 + o(1)$ yields (as $n \to \infty$)
+\begin{align*}
+\lambda^*(d, s, A) \;\le\; \E[P(Y)] \;\le\; Q_P(\alpha) \;:=\; & y_0 + \frac{y_{\mathrm{odd}}}{2} + y_1 M \alpha + y_2 \binom{M}{2}\alpha^2 + y_3 \binom{M}{3}\alpha^3 \\
+& + y_4 \frac{M(M-1)(M-2)}{24}\bigl(u_{\max}(\alpha) + (M - 4)\alpha^4\bigr).
+\end{align*}
+Because $u_{\max}(\alpha)$ equals $\alpha^3$ on $[0, 1/2]$ and $\alpha - 3\alpha^2 + 3\alpha^3$ on $[1/2, 1]$, $Q_P$ is an explicit rational polynomial $Q_L(\alpha)$ on $[0, 1/2]$ and $Q_R(\alpha)$ on $[1/2, 1]$. Showing $T - Q_L(\alpha) > 0$ on $[0, 1/2]$ and $T - Q_R(\alpha) > 0$ on $[1/2, 1]$ via exact Sturm sequence sign variations (and independently via exact Bernstein-basis subdivision) proves $\lambda^*(d, s) \le T$ unconditionally for all $\alpha \in [0, 1]$:
+
+\begin{enumerate}
+\item \emph{$\lambda^*(3, 3) = \lambda^*(3, 5) \le 48349/100000$:} Exhaustive enumeration over all $2^{16} = 65{,}536$ subsets of $\F_2^4$ (verified in \texttt{verify\_independent.py}) gives the exact hyperplane-count profile
+\[
+30\, c_{3, 3}(0, \dots, 16) \;=\; (0, 0, 0, 3, 8, 12, 16, 14, 8, 6, 2, 1, 0, 0, 0, 0, 0).
+\]
+Choosing the single four-term certificate
+\[
+(y_0, y_1, y_2, y_3, y_4, y_{\mathrm{odd}}) \;=\; \left(0,\; \frac{132733}{10^6},\; \frac{357}{10^6},\; -\frac{3309}{200000},\; \frac{2083}{500000},\; 0\right),
+\]
+direct integer verification (formalized in Lean~4, \texttt{thm3\_poly33\_dominates\_all\_k}) confirms $P_{3,3}(k) \ge c_{3,3}(k)$ for all $0 \le k \le 16$, and exact rational Sturm isolation confirms $48349/100000 - Q_L(\alpha) > 0$ on $[0, 1/2]$ and $48349/100000 - Q_R(\alpha) > 0$ on $[1/2, 1]$ (global maximum $0.483488$ at $\alpha = 1$).
+\item \emph{$\lambda^*(4, 3) = \lambda^*(4, 13) \le 23071/50000$:} For $d = 4$ ($M = 32$, denominator $62$), Lemma~\ref{lem:parity-sum} combined with the exact small-$k$ bounds of Proposition~\ref{prop:small-k} below ($c_{4,3}(3) \le 7/62$, $c_{4,3}(5) \le 24/62$, $c_{4,3}(7) \le 28/62$) bounds $c_{4,3}(k)$ for every $0 \le k \le 32$. Using the two-piece rational certificate
+\begin{align*}
+y^{(L)} &\;=\; \left(0,\; \frac{41549}{250000},\; -\frac{483}{15625},\; -\frac{109}{62500},\; \frac{23369}{20000000},\; 0\right) && \text{on } \alpha \in [0, 1/2],\\
+y^{(R)} &\;=\; \left(\frac{56742547}{31000000},\; -\frac{60421}{250000},\; \frac{5479}{250000},\; -\frac{1001}{1000000},\; 0,\; \frac{10827}{1000000}\right) && \text{on } \alpha \in [1/2, 1],
+\end{align*}
+pointwise dominance holds for all $0 \le k \le 32$ (\texttt{thm3\_poly43\_dominates\_all\_k}), and exact Sturm certification yields $Q_L(\alpha) < 23071/50000 = 0.46142$ on $[0, 1/2]$ and $Q_R(\alpha) < 6677/100000 = 0.06677$ on $[1/2, 1]$.
+\item \emph{$\lambda^*(3, 2) = \lambda^*(3, 6) \le 69497/100000$:} Exhaustive enumeration over all $65{,}536$ subsets of $\F_2^4$ gives
+\[
+30\, c_{3, 2}(0, \dots, 16) \;=\; (0, 0, 7, 12, 24, 12, 15, 6, 4, 1, 1, 0, 0, 0, 0, 0, 0).
+\]
+Choosing the single three-term cubic certificate
+\[
+(y_0, y_1, y_2, y_3, y_4, y_{\mathrm{odd}}) \;=\; \left(0,\; \frac{37361}{100000},\; -\frac{31923}{250000},\; \frac{17929}{1000000},\; 0,\; 0\right),
+\]
+pointwise dominance holds for all $0 \le k \le 16$ (\texttt{thm3\_poly32\_dominates\_all\_k}) and Sturm certification proves $Q(\alpha) < 69497/100000$ for all $\alpha \in [0, 1]$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Exact Small-\texorpdfstring{$k$}{k} Hyperplane Densities and Poisson Limit (Proof of Theorem~\ref{thm:poisson})}
+
+For any $k$-element subset $B \subseteq \F_2^{d+1}$ ($k > s$) whose affine span $W := \operatorname{aff}(B)$ has dimension $m \le \min(k - 1, d + 1)$, an affine hyperplane $F \subset \F_2^{d+1}$ satisfies $|F \cap B| = s$ only if $F \cap W$ is an affine hyperplane of $W \cong \F_2^m$ (since $F \supseteq W$ gives $|F \cap B| = k > s$ and $F \cap W = \emptyset$ gives $0$). Every affine hyperplane of $W$ extends to exactly $2^{d + 1 - m}$ affine hyperplanes of $\F_2^{d+1}$, so
+\begin{equation}\label{eq:dim-lift}
+\frac{M_s(B; \F_2^{d+1})}{2(2^{d+1} - 1)} \;=\; \frac{2^{d+1 - m}\, M_s(B; W)}{2(2^{d+1} - 1)} \;=\; (1 + \varepsilon_d)\, \frac{M_s(B; W)}{2^{m + 1}}.
+\end{equation}
+Thus the limiting constant $c_{\infty, s}(k) := \lim_{d \to \infty} c_{d, s}(k)$ for $k > s$ equals
+\[
+c_{\infty, s}(k) \;=\; \max_{m \le k - 1}\; \max_{\substack{B \subseteq \F_2^m \\ |B| = k,\; \operatorname{aff}(B) = \F_2^m}} \frac{M_s(B; \F_2^m)}{2^{m + 1}},
+\]
+while for $k = s$ we have $c_{\infty, s}(s) = \max_{m \le s-1} 2^{-(m+1)} = 2^{-(\lceil \log_2 s \rceil + 1)}$.
+
+\begin{proposition}[Exact Small-$k$ Limiting Densities for $s = 3$]\label{prop:small-k}
+For $s = 3$ and $k \in \{3, 4, 5, 6, 7\}$,
+\[
+c_{\infty, 3}(3) = \frac{1}{8}, \qquad c_{\infty, 3}(4) = \frac{1}{4}, \qquad c_{\infty, 3}(5) = \frac{3}{8}, \qquad c_{\infty, 3}(6) = \frac{1}{2}, \qquad c_{\infty, 3}(7) = \frac{7}{16},
+\]
+and for every finite $d \ge 3$ and every $k \ge 0$, $c_{d, 3}(k) \le (1 + \varepsilon_d)\, \bar{c}_{\infty, 3}(k)$, where $\bar{c}_{\infty, 3}(k) = c_{\infty, 3}(k)$ for $k \le 7$ and $\bar{c}_{\infty, 3}(k) = \min\!\left(\frac{1}{4} \text{ if } k\text{ even else } \frac{1}{2},\; \frac{k}{2(k - 6)^2}\right)$ for $k \ge 8$.
+\end{proposition}
+\begin{proof}
+We classify all spanning affine isomorphism classes for each $k \in \{3, \dots, 7\}$:
+\begin{itemize}
+\item $k = 3$: Any $3$ distinct points in $\F_2^{d+1}$ span an affine $2$-flat ($m = 2$), which lies in $2^{d-1} - 1$ affine hyperplanes, giving $c_{d, 3}(3) = \frac{2^{d-1} - 1}{2(2^{d+1} - 1)} < \frac{1}{8}$ and $c_{\infty, 3}(3) = 1/8$.
+\item $k = 4$: By Lemma~\ref{lem:parity-sum}(4), $c_{d, 3}(4) \le (1 + \varepsilon_d)/4$, attained by any $4$ affinely independent points ($m = 3$, $4$ good hyperplanes out of $14$ in $\F_2^3$, ratio $4/16 = 1/4$).
+\item $k = 5$: Since $5 > 2^2$, $m \in \{3, 4\}$. For $m = 3$, the complement $\F_2^3 \setminus B$ has $3$ points (all affinely independent), so exactly $6$ of the $14$ hyperplanes of $\F_2^3$ miss $2$ points of $\F_2^3 \setminus B$ (i.e., hit $B$ in $3$ points), giving ratio $6/16 = 3/8$. For $m = 4$, any $5$ spanning points are affinely independent (unique class $\{0, e_1, e_2, e_3, e_4\}$), giving $\binom{4}{2} + \binom{4}{3} = 10$ good hyperplanes and ratio $10/32 = 5/16 < 3/8$. Hence $c_{\infty, 3}(5) = 3/8$.
+\item $k = 6$: By Lemma~\ref{lem:parity-sum}(3), $c_{d, 3}(6) \le (1 + \varepsilon_d)/2$, attained by any union of $3$ parallel pairs $\{x_i, x_i + v\}$ ($v \ne 0$), so $c_{\infty, 3}(6) = 1/2$.
+\item $k = 7$: Since $7 > 2^2$, $m \in \{3, 4, 5, 6\}$. For $m = 3$, $\F_2^3 \setminus B$ is a single point, lying in $7$ of the $14$ hyperplanes, so $M_3(B; \F_2^3) = 7$ and ratio $7/16$. For $m = 4$, exhaustive enumeration over all $\binom{16}{7} = 11{,}440$ subsets of $\F_2^4$ gives $\max M_3(B; \F_2^4) = 14$, ratio $14/32 = 7/16$. For $m = 5$, any $7$ spanning points contain an affine basis $\{0, e_1, \dots, e_5\}$ plus a seventh point $v$ classified up to coordinate permutation by its Hamming weight $w(v) \in \{2, 3, 4, 5\}$; checking all $4$ classes gives $\max M_3(B; \F_2^5) = 19$ (at $w(v) \in \{2, 3\}$), ratio $19/64 < 7/16$. For $m = 6$, all $7$ points are affinely independent (unique class $\{0, e_1, \dots, e_6\}$), giving $\binom{6}{2} + \binom{6}{3} = 35$ good hyperplanes and ratio $35/128 < 7/16$. Hence $c_{\infty, 3}(7) = 7/16$.
+\end{itemize}
+For $k \ge 8$, Lemma~\ref{lem:parity-sum}(2),(4),(5) and $\frac{k(M - k)}{2(M - 1)(k - 6)^2} \le \frac{M}{M - 1} \frac{k}{2(k - 6)^2} = (1 + \varepsilon_d)\frac{k}{2(k - 6)^2}$ give $c_{d, 3}(k) \le (1 + \varepsilon_d)\bar{c}_{\infty, 3}(k)$ for every $d \ge 3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:poisson}]
+Fix $d \ge 4$, set $M = 2^{d+1}$, let $A \subseteq \F_2^n$ have density $\alpha \in [0, 1]$, and set $\lambda := M \alpha = \E[Y]$. We split into two regimes:
+\begin{enumerate}
+\item \emph{Regime~1 ($\lambda \in [0, 18]$):} Define the rational cubic-plus-parity function
+\[
+P_\infty(k) \;:=\; \frac{14467}{100000}\, k - \frac{2727}{100000}\binom{k}{2} + \frac{513}{250000}\binom{k}{3} + \frac{3677}{500000}\,\mathbf{1}_{k\text{ odd}}.
+\]
+Direct integer checks (\texttt{thm4\_poisson\_s3\_dominance\_and\_chebyshev}) confirm $P_\infty(k) \ge \bar{c}_{\infty, 3}(k)$ for all $0 \le k \le 35$. Moreover, writing $P_{\mathrm{even}}(k)$ for the cubic part (dropping the non-negative parity term), at $k = 29$ we have $P_{\mathrm{even}}(29) > 1/2$, $\Delta P_{\mathrm{even}}(29) > 0$, $\Delta^2 P_{\mathrm{even}}(29) > 0$, and constant $\Delta^3 P_{\mathrm{even}} = \frac{513}{250000} > 0$, so $P_\infty(k) \ge P_{\mathrm{even}}(k) > 1/2 \ge \bar{c}_{\infty, 3}(k)$ for \emph{every} integer $k \ge 29$. By Proposition~\ref{prop:small-k}, Lemma~\ref{lem:4mom}, and Xu's parity bound $\Prob(Y\text{ odd}) \le 1/2 + o_n(1)$, as $n \to \infty$ we have
+\begin{align*}
+\lambda^*(d, 3, A) \;\le\; (1 + \varepsilon_d)\bigg[&\frac{3677}{10^6} + \frac{14467}{10^5}\lambda - \frac{2727}{10^5}\left(1 - \frac{1}{M}\right)\frac{\lambda^2}{2} \\
+&+ \frac{513}{250000}\left(1 - \frac{1}{M}\right)\left(1 - \frac{2}{M}\right)\frac{\lambda^3}{6}\bigg].
+\end{align*}
+Because $\lambda \in [0, 18]$ is bounded, this converges uniformly over $\lambda \in [0, 18]$ to $Q_P(\lambda) := \frac{3677}{10^6} + \frac{14467}{10^5}\lambda - \frac{2727}{200000}\lambda^2 + \frac{513}{1500000}\lambda^3$ with error $O(2^{-d})$. Exact pure-\texttt{Fraction} Sturm isolation (and independent Bernstein subdivision) certifies $Q_P(\lambda) < 46621/100000$ for all $\lambda \in [0, 18]$ (maximum $0.46620573\ldots$).
+\item \emph{Regime~2 ($\lambda > 18$):} As $n \to \infty$, $\mathrm{Var}(Y) = M \alpha(1 - \alpha) = \lambda(1 - \alpha) \le \lambda$. By Chebyshev's inequality and monotonicity of $t \mapsto t/(t - 11)^2$ for $t > 11$,
+\[
+\Prob(Y \le 11) \;\le\; \Prob\bigl(|Y - \lambda| \ge \lambda - 11\bigr) \;\le\; \frac{\lambda}{(\lambda - 11)^2} \;\le\; \frac{18}{49}.
+\]
+For every $k \ge 12$, $\bar{c}_{\infty, 3}(k) \le \frac{k}{2(k - 6)^2} \le \frac{12}{2 \cdot 36} = \frac{1}{6}$, while $\bar{c}_{\infty, 3}(k) \le \frac{1}{2}$ for all $k \le 11$. Hence by Proposition~\ref{prop:small-k},
+\[
+\lambda^*(d, 3, A) \;\le\; (1 + \varepsilon_d)\!\left[\frac{1}{6} + \left(\frac{1}{2} - \frac{1}{6}\right)\Prob(Y \le 11)\right] \;\le\; (1 + \varepsilon_d)\,\frac{85}{294} \;<\; (1 + \varepsilon_d)\, 0.28912.
+\]
+\end{enumerate}
+Combining both regimes and sending $d \to \infty$ proves $\limsup_{d \to \infty} \lambda^*(d, 3) \le 46621/100000 = 0.46621$.
+\end{proof}
+
+\section{Formal Verification and Reproducibility}
+
+All algebraic identities, global simplex and polynomial certificates, and finite-space enumerations are verified across three independent layers in the public MIT-licensed companion repository \url{https://github.com/lluiseriksson/affine-subspace-odd-half-barrier}:
+
+{\sloppy
+\begin{enumerate}
+\item \textbf{Constructive Lean~4.31.0 Formalization (\texttt{lean/AffineOddBarrier/}):} Pure Lean~4.31.0 core (zero Mathlib, zero \texttt{sorry}, zero warnings, zero \texttt{Classical.choice} across all 23 theorems audited in \texttt{AuditAxioms.lean}). Lean formally proves the $\F_2$ parity-sum identity (\texttt{hitParity\_eq\_dot\_vecSum}) and even-subset translation invariance (\texttt{vecSum\_shift\_pair}), the exact self-convolution defect identity (\texttt{self\_conv\_defect\_identity}), the pure-integer sum-of-squares global triangle bound $f(a, b) \ge \frac{1}{4} - \frac{2929}{10000}a$ yielding the asymptotic upper bound $< 0.472068 < 1/2$ (\texttt{thm1\_asymptotic\_triangle\_sos}, \texttt{thm1\_asymptotic\_rational\_ub}), exact squared-radical brackets on $B(0)$, $B(1/15)$, $B(1/31)$, $B(1/63)$, and $B(1/127)$, the finite-$n$ error coefficient bound $< 1/3$ and $n \ge d + 6$ / $n \ge d + 5$ thresholds (\texttt{thm2\_finite\_n\_coeff\_lt\_one\_third}), pointwise polynomial dominance $P(k) \ge c(k)$ for all $k$ in Theorems~\ref{thm:sturm} and~\ref{thm:poisson}, and the forward-difference and Chebyshev bounds ($85/294 < 46621/100000$). The probabilistic averaging step, Parseval's identity, Lemma~\ref{lem:4mom}, finite-$d$ $G_\varepsilon$ concavity, and real-interval Sturm/Bernstein polynomial positivity are proved in prose and cross-checked in exact rational arithmetic below.
+\item \textbf{Primary Zero-Float Exact Verifier (\texttt{verify\_zero\_float.py}):} Pure stdlib \texttt{fractions.Fraction} suite (AST-audited for zero floats, 5/5 checks PASS) implementing an exact pure-rational Sturm sequence engine certifying $T - Q(\alpha) > 0$ across $[0, 1/2]$ and $[1/2, 1]$ for all three certificates of Theorem~\ref{thm:sturm} and across $[0, 18]$ for Theorem~\ref{thm:poisson}, exact $90$-bit rational brackets on $B(\varepsilon_d)$ across $d = 3, \dots, 12, \infty$, Theorem~\ref{thm:finite-n} checks, and exhaustive verification of Lemma~\ref{lem:parity-sum} on all $256$ subsets of $\F_2^3$ and Lemma~\ref{lem:self-conv} on $252$ rational simplex points.
+\item \textbf{Independent Cross-Check Verifier (\texttt{verify\_independent.py}):} Distinct algorithms (AST-audited, 4/4 checks PASS): exhaustive sweep over all $2^{16} = 65{,}536$ subsets of $\F_2^4$ confirming exact $c_{3,3}(k)$ and $c_{3,2}(k)$; affine isomorphism classification verifying $c_{\infty, 3}(3, \dots, 7)$ in $\F_2^3, \dots, \F_2^6$; an independent exact Bernstein-basis subdivision positivity prover confirming all $7$ polynomial intervals of Theorems~\ref{thm:sturm}--\ref{thm:poisson} without Sturm's theorem; and direct evaluation over all $620$ affine $3$-flats of $\F_2^5$ confirming Theorem~\ref{thm:finite-n}.
+\end{enumerate}
+}
+
+\section{Discussion and Open Problems}
+
+Together with Cycle~38~\cite{ErikssonC38}, Theorem~\ref{thm:universal} narrows the universal odd-weight affine-subspace window from $[0.2887, 0.5000]$ to $[0.326186, 0.472067]$ asymptotically (and $[0.326186, 0.491551]$ uniformly for all $d \ge 2$), while Theorem~\ref{thm:sturm} and Theorem~\ref{thm:poisson} push specific weights even lower ($\lambda^*(4, 3) \le 0.46142$, $\limsup_{d \to \infty} \lambda^*(d, 3) \le 0.46621$). Three open problems stand out:
+\begin{enumerate}
+\item \textbf{Is $\sup_{d \ge 2,\, s\text{ odd}} \lambda^*(d, s) = 27/64 = 0.421875$?} Every known odd-weight lower bound satisfies $\lambda^*(d, s) \le 27/64$ (attained at $d = 2, s = 1, 3$), and asymptotically all known linear/thinned constructions stay below $1/e \approx 0.3679$. Can $(d+2)$-flat obstructions or higher Gowers norms push the uniform asymptotic ceiling below $1/e$?
+\item \textbf{Exact value of $\lambda^*(3, 3)$ and $\lambda^*(3, 2)$:} Theorem~\ref{thm:sturm} traps $\lambda^*(3, 3) \in [0.369140, 0.48349]$ and $\lambda^*(3, 2) \in [0.65625, 0.69497]$; closing either interval via flag-algebra or higher-flat bounds is a natural next target.
+\item \textbf{Uniform odd-weight hypercube vs.\ affine separation:} Since Alon, Axenovich, and Goldwasser's mod-$3$ layer construction gives $\lambda(d, s) \ge 2/3 - o_d(1)$ for $s \in \{\lfloor 2^d/3 \rfloor, \lceil 2^d/3 \rceil\}$~\cite{AAG2024,Xu2026}, Theorem~\ref{thm:universal} sharpens the asymptotic gap $\lambda(d, s) - \lambda^*(d, s)$ to $> 2/3 - 0.472067 > 0.1946$. Determining whether $\lambda(d, s) > \lambda^*(d, s)$ holds for \emph{every} odd $s$ and every $d \ge 2$ remains open.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{AAG2024}
+N.~Alon, M.~Axenovich, and J.~Goldwasser,
+\emph{On hypercube statistics},
+preprint, \texttt{arXiv:2410.20498}, 2024.
+
+\bibitem{BP2025}
+L.~Bodn\'ar and O.~Pikhurko,
+\emph{Some exact values of the inducibility and statistics constants for hypercubes},
+preprint, \texttt{arXiv:2503.03408}, 2025.
+
+\bibitem{CXZ2026}
+T.-W.~Chao, Z.~Xu, and D.~Zakharov,
+\emph{Asymptotically sharp bounds for affine subspace statistics in $\F_2^n$},
+preprint, \texttt{arXiv:2607.25920}, July 2026.
+
+\bibitem{ErikssonC37}
+L.~Eriksson,
+\emph{Disproving Goldwasser--Hansen Conjecture 9.5, Separating Hypercube from Affine Subspace Inducibility, and Breaking the $1/2$ and $2/5$ Modular Barriers},
+AIRR.SCIENCE, \texttt{ARR-2026-5PQDQNK5EZ9498D9}, December 2026.
+
+\bibitem{ErikssonC38}
+L.~Eriksson,
+\emph{Refuting the $c_d(1 + o(1))$ Infimum Question for Hypercube and Affine Subspace Statistics via Fiber-Thinned Syndrome Codes},
+AIRR.SCIENCE, \texttt{ARR-2026-1DF89RMWTV9JKSMS}, December 2026.
+
+\bibitem{GH2024}
+J.~Goldwasser and R.~Hansen,
+\emph{Inducibility in the hypercube},
+Journal of Graph Theory \textbf{105}(4) (2024), 501--522,
+doi:\texttt{10.1002/jgt.23053}.
+(Preprint \texttt{arXiv:2209.04740}.)
+
+\bibitem{Xu2026}
+Z.~Xu,
+\emph{Affine Subspace Statistics in the Hypercube},
+preprint, \texttt{arXiv:2604.13402}, April 2026.
+
+\end{thebibliography}
+
+\end{document}

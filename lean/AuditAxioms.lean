@@ -1,0 +1,25 @@
+import AffineOddBarrier
+
+#print axioms AffineOddBarrier.boolXor_self
+#print axioms AffineOddBarrier.boolXor_zero_right
+#print axioms AffineOddBarrier.boolXor_zero_left
+#print axioms AffineOddBarrier.boolXor_assoc
+#print axioms AffineOddBarrier.boolXor_comm
+#print axioms AffineOddBarrier.boolXor_length
+#print axioms AffineOddBarrier.boolDot_zero_right
+#print axioms AffineOddBarrier.boolDot_xor_right
+#print axioms AffineOddBarrier.vecSum_length
+#print axioms AffineOddBarrier.hitParity_eq_dot_vecSum
+#print axioms AffineOddBarrier.vecSum_shift_pair
+#print axioms AffineOddBarrier.int_sq_nonneg
+#print axioms AffineOddBarrier.self_conv_defect_identity
+#print axioms AffineOddBarrier.thm1_asymptotic_triangle_sos
+#print axioms AffineOddBarrier.thm1_exact_radical_bounds_d3_and_inf
+#print axioms AffineOddBarrier.thm1_exact_radical_bounds_d4_d5_d6
+#print axioms AffineOddBarrier.thm1_asymptotic_rational_ub
+#print axioms AffineOddBarrier.thm2_finite_n_coeff_lt_one_third
+#print axioms AffineOddBarrier.thm3_poly33_dominates_all_k
+#print axioms AffineOddBarrier.thm3_poly32_dominates_all_k
+#print axioms AffineOddBarrier.thm3_poly43_dominates_all_k
+#print axioms AffineOddBarrier.thm4_poisson_s3_dominance_and_chebyshev
+#print axioms AffineOddBarrier.thm4_small_k_ratios
